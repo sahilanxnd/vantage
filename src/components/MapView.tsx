@@ -22,16 +22,23 @@ const OVERVIEW = { zoom: 11.4, pitch: 48, bearing: -18 };
 const CLOSE = { zoom: 15.6, pitch: 66, bearing: -22 };
 
 function pinElement(highlight: boolean) {
+  // MapLibre owns `el.style.transform` — it writes the translate() that places
+  // this marker on the map, and rewrites it on every pan/zoom. So the hover
+  // animation must live on an INNER element. Scaling `el` itself wipes out that
+  // translate and the pin snaps to the map's top-left corner (0,0) — that was
+  // the "pin runs to the top left on hover" bug.
   const el = document.createElement("div");
   el.style.cursor = "pointer";
-  el.style.transformOrigin = "bottom center";
-  el.style.transition = "transform .18s ease";
+
+  const inner = document.createElement("div");
+  inner.style.transformOrigin = "bottom center";
+  inner.style.transition = "transform .2s ease";
   const hi = highlight ? "#F7C07E" : "#CFC5B4";
   const mid = highlight ? "#F0A24B" : "#A99C8A";
   const lo = highlight ? "#B4701F" : "#6E6455";
   const size = highlight ? 46 : 32;
   const gid = `p${Math.random().toString(36).slice(2, 9)}`;
-  el.innerHTML = `
+  inner.innerHTML = `
     <svg width="${size * 0.62}" height="${size}" viewBox="0 0 40 64" style="display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))">
       <defs><radialGradient id="${gid}" cx="34%" cy="28%" r="72%">
         <stop offset="0%" stop-color="${hi}"/><stop offset="58%" stop-color="${mid}"/>
@@ -40,8 +47,10 @@ function pinElement(highlight: boolean) {
       <circle cx="20" cy="18" r="13.5" fill="url(#${gid})"/>
       <circle cx="15" cy="13" r="3.6" fill="#fff" opacity="0.32"/>
     </svg>`;
-  el.addEventListener("mouseenter", () => (el.style.transform = "scale(1.14)"));
-  el.addEventListener("mouseleave", () => (el.style.transform = "scale(1)"));
+  el.appendChild(inner);
+
+  el.addEventListener("mouseenter", () => (inner.style.transform = "scale(1.16)"));
+  el.addEventListener("mouseleave", () => (inner.style.transform = "scale(1)"));
   return el;
 }
 
@@ -69,22 +78,26 @@ export default function MapView({
       ]
     : [-122.44, 37.77];
 
-  /** The fly-to. Duration and curve are the two knobs worth playing with. */
+  /**
+   * Move the camera onto a place. easeTo — not flyTo — because these are short,
+   * in-city hops: flyTo is built for long distances and arcs the camera OUT
+   * (zooming away toward a map edge) before descending, which for a nearby pin
+   * reads as "it ran off to the corner instead of zooming to the marker".
+   * easeTo pans and zooms straight to the target, no arc.
+   */
   const flyToPlace = useCallback((p: MapPlace) => {
     setSelected(p);
-    map.current?.flyTo({
+    map.current?.easeTo({
       center: [p.lng, p.lat],
       ...CLOSE,
-      duration: 2200,
-      curve: 1.42,      // how high the camera arcs on the way
-      speed: 0.9,
+      duration: 1400,
       essential: true,
     });
   }, []);
 
   const flyOut = useCallback(() => {
     setSelected(null);
-    map.current?.flyTo({ center: centre, ...OVERVIEW, duration: 1600, essential: true });
+    map.current?.easeTo({ center: centre, ...OVERVIEW, duration: 1100, essential: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [centre[0], centre[1]]);
 

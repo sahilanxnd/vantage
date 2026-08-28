@@ -98,6 +98,7 @@ export default function MapView({
       zoom: OVERVIEW.zoom,
       pitch: OVERVIEW.pitch,
       bearing: OVERVIEW.bearing,
+      maxPitch: 85,           // default is 60 — without this, CLOSE.pitch (66) is clamped
       attributionControl: { compact: true },
     });
 
@@ -114,7 +115,18 @@ export default function MapView({
     map.current = m;
     setReady(true);
 
+    // MapLibre captures the container size once, at construction. If the
+    // container later changes size — the window resizing, browser chrome
+    // settling after load, a scrollbar appearing, or the map mounting before
+    // layout is final — the projection keeps using the stale dimensions, and
+    // markers and fly-to land offset toward a corner instead of on the point.
+    // Resizing on load and on every container change keeps everything aligned.
+    m.on("load", () => m.resize());
+    const ro = new ResizeObserver(() => m.resize());
+    ro.observe(holder.current);
+
     return () => {
+      ro.disconnect();
       markers.current.forEach((mk) => mk.remove());
       markers.current = [];
       m.remove();

@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { TOOLS, runTool } from "./tools";
+import { demoResult } from "./demo";
 
 const MAX_TURNS = 10;
 
@@ -77,9 +78,9 @@ export async function runAgent(opts: {
 }): Promise<AgentResult> {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) {
-    throw new Error(
-      "ANTHROPIC_API_KEY is not set. Put your key in .env — get one at console.anthropic.com."
-    );
+    // No key yet — keep /ask working with a deterministic, curated stand-in
+    // rather than throwing. It says plainly that it's demo mode.
+    return demoResult(opts);
   }
 
   const client = new Anthropic({ apiKey: key });

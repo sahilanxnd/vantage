@@ -1,0 +1,61 @@
+import Link from "next/link";
+import { currentUser } from "@/lib/session";
+import Logo from "./Logo";
+import LogoutButton from "./LogoutButton";
+
+const LINKS = [
+  { href: "/ask", label: "Ask" },
+  { href: "/tonight", label: "Tonight" },
+  { href: "/map", label: "Map" },
+  { href: "/saved", label: "Saved" },
+];
+
+export default async function NavBar() {
+  const user = await currentUser();
+
+  return (
+    <header
+      style={{
+        position: "sticky", top: 0, zIndex: 40,
+        background: "rgba(20,17,14,0.86)", backdropFilter: "blur(14px)",
+        borderBottom: "1px solid var(--line)",
+      }}
+    >
+      <nav
+        className="shell"
+        style={{ display: "flex", alignItems: "center", gap: 28, height: 64 }}
+      >
+        <Link href="/" style={{ display: "flex", alignItems: "center", gap: 9 }}>
+          <Logo size={20} />
+          <span className="serif" style={{ fontSize: 22 }}>Vantage</span>
+        </Link>
+
+        <div style={{ display: "flex", gap: 22, fontSize: 14.5, fontWeight: 500 }}>
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} style={{ color: "var(--muted)" }}>
+              {l.label}
+            </Link>
+          ))}
+        </div>
+
+        <div style={{ flexGrow: 1 }} />
+
+        {user ? (
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <span style={{ fontSize: 13.5, color: "var(--dim)" }}>
+              {user.name ?? user.email}
+            </span>
+            <LogoutButton />
+          </div>
+        ) : (
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <Link href="/login" className="chip">Log in</Link>
+            <Link href="/signup" className="btn btn-primary" style={{ padding: "10px 20px", fontSize: 14.5 }}>
+              Get started
+            </Link>
+          </div>
+        )}
+      </nav>
+    </header>
+  );
+}

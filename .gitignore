@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+.env
+vantage-db/
+*.db
+*.db-journal
+.DS_Store

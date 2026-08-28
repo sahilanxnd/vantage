@@ -1,0 +1,8 @@
+{
+  "version": 8,
+  "name": "Vantage offline",
+  "sources": {},
+  "layers": [
+    { "id": "bg", "type": "background", "paint": { "background-color": "#1B1813" } }
+  ]
+}

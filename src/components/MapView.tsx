@@ -21,6 +21,44 @@ const STYLE =
 const OVERVIEW = { zoom: 11.4, pitch: 48, bearing: -18 };
 const CLOSE = { zoom: 15.6, pitch: 66, bearing: -22 };
 
+/**
+ * 3D buildings. The basemap's vector tiles already carry real building
+ * footprints with a render_height, so we extrude them. They stay invisible
+ * until you zoom past ~14, then rise to full height by ~15.2 — a flat city from
+ * far out, a 3D skyline once you're in close (which is where the pin fly-in
+ * leaves you). Dark warm tones; taller buildings read a touch lighter.
+ */
+function add3DBuildings(m: MLMap) {
+  if (m.getLayer("3d-buildings") || !m.getSource("carto")) return;
+  // Slip the extrusions just under the first text label so street and place
+  // names stay legible on top of the buildings.
+  const firstSymbol = m.getStyle().layers?.find((l) => l.type === "symbol")?.id;
+  m.addLayer(
+    {
+      id: "3d-buildings",
+      source: "carto",
+      "source-layer": "building",
+      type: "fill-extrusion",
+      minzoom: 14,
+      filter: ["!=", ["get", "hide_3d"], true],
+      paint: {
+        "fill-extrusion-color": [
+          "interpolate", ["linear"], ["coalesce", ["get", "render_height"], 3],
+          0, "#26221B", 30, "#332C22", 90, "#42392C", 200, "#51462F",
+        ],
+        // Grow from flat to full height across the zoom-in, so they "rise".
+        "fill-extrusion-height": [
+          "interpolate", ["linear"], ["zoom"],
+          14, 0, 15.2, ["coalesce", ["get", "render_height"], 3],
+        ],
+        "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+        "fill-extrusion-opacity": 0.82,
+      },
+    },
+    firstSymbol
+  );
+}
+
 function pinElement(highlight: boolean) {
   // MapLibre owns `el.style.transform` — it writes the translate() that places
   // this marker on the map, and rewrites it on every pan/zoom. So the hover
@@ -134,7 +172,10 @@ export default function MapView({
     // layout is final — the projection keeps using the stale dimensions, and
     // markers and fly-to land offset toward a corner instead of on the point.
     // Resizing on load and on every container change keeps everything aligned.
-    m.on("load", () => m.resize());
+    m.on("load", () => {
+      m.resize();
+      add3DBuildings(m);
+    });
     const ro = new ResizeObserver(() => m.resize());
     ro.observe(holder.current);
 

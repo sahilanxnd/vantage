@@ -1,18 +1,43 @@
 import Link from "next/link";
-import { listPlacesByElevation } from "@/lib/queries";
+import { listPlaces } from "@/lib/queries";
 import { currentUser } from "@/lib/session";
+import { getWeatherWindow, type WeatherWindow } from "@/lib/agent/weather";
+import { rankPlaces } from "@/lib/rank";
 import PlaceCard from "@/components/PlaceCard";
 
 export const dynamic = "force-dynamic";
 
+// Until per-user location lands, rank around the city the curated set covers.
+const ORIGIN = { lat: 37.7749, lng: -122.4194 };
+
 export default async function TonightPage() {
   const user = await currentUser();
-  const places = await listPlacesByElevation();
+  const places = await listPlaces();
 
-  // TODO: this is where the ranker goes — weather gate, then preference match,
-  // then distance. For now it is elevation order so the page has something real.
-  const picks = places.filter((p) => p.kind === "viewpoint").slice(0, 3);
-  const rest = places.filter((p) => !picks.some((q) => q.id === p.id));
+  let prefs: Record<string, string[]> | undefined;
+  try {
+    prefs = user?.prefs ? JSON.parse(user.prefs) : undefined;
+  } catch {
+    prefs = undefined;
+  }
+
+  const now = new Date();
+  let weather: WeatherWindow | undefined;
+  try {
+    const end = new Date(now.getTime() + 3 * 3600_000);
+    weather = await getWeatherWindow(ORIGIN.lat, ORIGIN.lng, now.toISOString(), end.toISOString());
+  } catch {
+    weather = undefined; // ranker drops the weather gate and says so
+  }
+
+  const { picks, ranked, hiddenNote, conditionLine } = rankPlaces(places, {
+    now,
+    origin: ORIGIN,
+    weather,
+    prefs,
+  });
+
+  const rest = ranked.slice(3);
 
   return (
     <div className="shell" style={{ paddingTop: 48, paddingBottom: 80 }}>
@@ -26,20 +51,32 @@ export default async function TonightPage() {
         <Link href="/map" className="btn btn-ghost" style={{ fontSize: 14.5 }}>See them on the map</Link>
       </div>
 
-      <p style={{ fontSize: 15, color: "var(--dim)", maxWidth: 620, lineHeight: 1.6, margin: "14px 0 30px" }}>
-        Ranked by elevation for now — the weather gate and your preferences plug in here next.
+      <p style={{ fontSize: 14.5, color: "var(--muted)", maxWidth: 640, lineHeight: 1.6, margin: "14px 0 30px" }}>
+        {conditionLine}
       </p>
 
       <div className="grid-cards">
-        {picks.map((p, i) => <PlaceCard key={p.id} place={p} rank={i + 1} />)}
+        {picks.map((r, i) => (
+          <PlaceCard key={r.place.id} place={r.place} rank={i + 1} reason={r.reason} />
+        ))}
       </div>
 
-      <h2 className="label" style={{ display: "block", margin: "44px 0 16px" }}>
-        Everything else mapped nearby
-      </h2>
-      <div className="grid-cards">
-        {rest.map((p) => <PlaceCard key={p.id} place={p} />)}
-      </div>
+      {hiddenNote && (
+        <p style={{ fontSize: 13, color: "var(--dim)", margin: "18px 2px 0" }}>{hiddenNote}</p>
+      )}
+
+      {rest.length > 0 && (
+        <>
+          <h2 className="label" style={{ display: "block", margin: "44px 0 16px" }}>
+            Everything else, ranked
+          </h2>
+          <div className="grid-cards">
+            {rest.map((r) => (
+              <PlaceCard key={r.place.id} place={r.place} />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }

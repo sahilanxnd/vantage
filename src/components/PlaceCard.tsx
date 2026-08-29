@@ -3,9 +3,12 @@ import Link from "next/link";
 export default function PlaceCard({
   place,
   rank,
+  reason,
 }: {
   place: { slug: string; name: string; city: string; kind: string; elevation: number; blurb: string; tags: string };
   rank?: number;
+  /** Why the ranker chose this one — shown in place of the blurb when present. */
+  reason?: string;
 }) {
   return (
     <Link href={`/spot/${place.slug}`} className="card"
@@ -30,7 +33,11 @@ export default function PlaceCard({
         <span style={{ fontSize: 12.5, color: "var(--dim)", fontWeight: 500 }}>
           {place.city} · {place.kind}{place.elevation ? ` · ${place.elevation} m` : ""}
         </span>
-        <span style={{ fontSize: 13.5, color: "#C9BCA8", lineHeight: 1.5 }}>{place.blurb}</span>
+        {reason ? (
+          <span style={{ fontSize: 13.5, color: "var(--amber)", lineHeight: 1.5, fontWeight: 500 }}>{reason}</span>
+        ) : (
+          <span style={{ fontSize: 13.5, color: "#C9BCA8", lineHeight: 1.5 }}>{place.blurb}</span>
+        )}
       </div>
     </Link>
   );

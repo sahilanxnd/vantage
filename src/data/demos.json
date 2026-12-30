@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-30T07:56:28.043Z",
+  "capturedAt": "2026-12-30T08:00:49.139Z",
   "origin": {
     "lat": 37.7749,
     "lng": -122.4194,
@@ -7,95 +7,84 @@
   },
   "answers": {
     "A hiking trail for Sunday morning that isn't too windy, and a coffee shop within a mile of the trailhead.": {
-      "answer": "Heads up: Sunday, Jan 3, 7am–noon in San Francisco looks wet, with a 90% chance of rain, wind averaging 20 kph (up to about 32) and 12–13.5°C. If you still go, I'd start at Inspiration Point and get coffee at Q Specialty Coffee, listed as open from 7am on weekends and about half a mile away. Saturday morning is much drier (9% rain) but windier, averaging 34 kph, so it's only a better swap if rain bothers you more than wind.",
+      "answer": "Heads up: Sunday, Jan 3 in San Francisco looks wet, with a 90% chance of rain from 7am to noon, average wind of 20 km/h and peaks near 32. Saturday morning is the better bet for staying dry (9% rain), though it's windier (average 34 km/h, peaks near 38). If it has to be Sunday, I'd try Mount Davidson with coffee at Hardware Coffee Company, and bring a rain shell and shoes with grip.",
       "picks": [
         {
-          "name": "Inspiration Point",
-          "kind": "viewpoint / walk start",
-          "lat": 37.7922232,
-          "lng": -122.4582622,
-          "distance_miles": 2.44,
-          "why": "My first choice for a walk start, on the guess that nearby tree cover gives some wind shelter, with several coffee options within a mile.",
+          "name": "Mount Davidson",
+          "kind": "viewpoint with trail",
+          "lat": 37.7383,
+          "lng": -122.4544,
+          "distance_miles": 3.17,
+          "why": "Our curated note confirms a trail here, and there are several coffee options within a mile; I'm guessing it suits a short rainy-morning walk.",
           "nearby": [
             {
-              "name": "Q Specialty Coffee",
-              "kind": "cafe, Sa-Su 07:00-18:00",
+              "name": "Hardware Coffee Company (07:00-18:00)",
+              "kind": "cafe",
+              "distance_miles": 0.68
+            },
+            {
+              "name": "Railroad Expresso Café",
+              "kind": "cafe",
+              "distance_miles": 0.51
+            },
+            {
+              "name": "Greenhouse (Sun 08:00-19:00)",
+              "kind": "cafe",
+              "distance_miles": 0.83
+            }
+          ]
+        },
+        {
+          "name": "Lands End Lookout",
+          "kind": "viewpoint by coastal trail",
+          "lat": 37.78,
+          "lng": -122.5077,
+          "distance_miles": 4.84,
+          "why": "It has a coastal trail and good coffee options nearby, but I'd save it for a calmer or drier day since a coast is likely to be exposed.",
+          "website": "",
+          "nearby": [
+            {
+              "name": "Andytown Coffee (07:00-17:00)",
+              "kind": "cafe",
               "distance_miles": 0.52
             },
             {
-              "name": "Peet's Coffee",
-              "kind": "cafe, Mo-Su 06:00-19:00",
+              "name": "Ocean Beach Cafe (Sun 09:00-18:00)",
+              "kind": "cafe",
+              "distance_miles": 0.39
+            }
+          ]
+        },
+        {
+          "name": "Inspiration Point",
+          "kind": "park spot",
+          "lat": 37.7922232,
+          "lng": -122.4582622,
+          "distance_miles": 2.44,
+          "why": "A closer backup with several cafés nearby, though the search didn't confirm a trail starts here.",
+          "nearby": [
+            {
+              "name": "Q Specialty Coffee (Sun 07:00-18:00)",
+              "kind": "cafe",
+              "distance_miles": 0.52
+            },
+            {
+              "name": "Peet's Coffee (06:00-19:00)",
+              "kind": "cafe",
               "distance_miles": 0.58
-            }
-          ]
-        },
-        {
-          "name": "Mt. Davidson Vista Point",
-          "kind": "viewpoint / hill walk",
-          "lat": 37.7384531,
-          "lng": -122.4531814,
-          "distance_miles": 3.12,
-          "why": "A hill walk option that may be sheltered in wooded parts, though the top could be breezy.",
-          "nearby": [
-            {
-              "name": "Hardware Coffee Company",
-              "kind": "cafe, 07:00-18:00",
-              "distance_miles": 0.74
-            },
-            {
-              "name": "Starbucks",
-              "kind": "cafe, hours not listed",
-              "distance_miles": 0.43
-            }
-          ]
-        },
-        {
-          "name": "Strawberry Hill",
-          "kind": "hill walk",
-          "lat": 37.7686676,
-          "lng": -122.4755124,
-          "distance_miles": 3.09,
-          "why": "A short outing that is easy to cut off if the rain picks up.",
-          "nearby": [
-            {
-              "name": "Hollow",
-              "kind": "cafe, hours not listed",
-              "distance_miles": 0.37
-            },
-            {
-              "name": "Starbucks",
-              "kind": "cafe, hours not listed",
-              "distance_miles": 0.36
             }
           ]
         }
       ],
       "unverified": [
-        "The search returns parks and viewpoints, not trail routes, so I haven't confirmed the trailheads, trail length or difficulty.",
-        "Wind shelter is my guess from general knowledge of the terrain. The forecast is for central San Francisco, not each spot.",
-        "Trails may be muddy or slippery in rain; I couldn't check conditions or closures.",
-        "Coffee distances are from the map point, not necessarily the trailhead or the walking route.",
-        "Cafe hours come from OpenStreetMap and may differ on the holiday weekend. The forecast is several days out, so check it again Saturday night."
+        "How sheltered any of these are from wind: the forecast is for central San Francisco, not each hill or coastline.",
+        "Trail length, difficulty, mud and closures; the map search doesn't return trails as such.",
+        "Exact trailhead locations: café distances are measured from the listed point, likely in a straight line, so the walk may be longer and hilly.",
+        "Reviews were unavailable, so I couldn't check crowds or atmosphere.",
+        "The forecast is four days out, so check again on Saturday. Holiday-weekend café hours may differ from those listed."
       ],
-      "excluded": [
-        "Lands End Point: it has coffee nearby, but I'd guess the coastal position is too exposed to wind."
-      ],
+      "excluded": [],
       "steps": [
-        {
-          "tool": "search_places",
-          "input": {
-            "lat": 37.7749,
-            "lng": -122.4194,
-            "radius_miles": 8,
-            "kinds": [
-              "park",
-              "viewpoint"
-            ],
-            "limit": 60
-          },
-          "ok": true,
-          "summary": "39 × park/viewpoint within 8 mi ⚠ The curated places could not be read (PGlite failed to initialize properly), so this search covers OpenStreetMap only."
-        },
         {
           "tool": "get_weather",
           "input": {
@@ -106,6 +95,21 @@
           },
           "ok": true,
           "summary": "2027-01-03T07:00 — 12–13.5°C, windy, 90% chance of rain"
+        },
+        {
+          "tool": "search_places",
+          "input": {
+            "lat": 37.7749,
+            "lng": -122.4194,
+            "radius_miles": 12,
+            "kinds": [
+              "park",
+              "viewpoint"
+            ],
+            "limit": 60
+          },
+          "ok": true,
+          "summary": "60 × park/viewpoint within 12 mi"
         },
         {
           "tool": "get_weather",
@@ -121,6 +125,20 @@
         {
           "tool": "search_near_place",
           "input": {
+            "anchor_name": "Mount Davidson",
+            "anchor_lat": 37.7383,
+            "anchor_lng": -122.4544,
+            "radius_miles": 1,
+            "kinds": [
+              "cafe"
+            ]
+          },
+          "ok": true,
+          "summary": "10 × cafe within 1 mi of Mount Davidson"
+        },
+        {
+          "tool": "search_near_place",
+          "input": {
             "anchor_name": "Inspiration Point",
             "anchor_lat": 37.7922232,
             "anchor_lng": -122.4582622,
@@ -130,118 +148,110 @@
             ]
           },
           "ok": true,
-          "summary": "10 × cafe within 1 mi of Inspiration Point ⚠ The curated places could not be read (PGlite failed to initialize properly), so this search covers OpenStreetMap only."
+          "summary": "10 × cafe within 1 mi of Inspiration Point"
         },
         {
           "tool": "search_near_place",
           "input": {
-            "anchor_name": "Strawberry Hill",
-            "anchor_lat": 37.7686676,
-            "anchor_lng": -122.4755124,
+            "anchor_name": "Lands End Lookout",
+            "anchor_lat": 37.78,
+            "anchor_lng": -122.5077,
             "radius_miles": 1,
             "kinds": [
               "cafe"
             ]
           },
           "ok": true,
-          "summary": "10 × cafe within 1 mi of Strawberry Hill ⚠ The curated places could not be read (PGlite failed to initialize properly), so this search covers OpenStreetMap only."
+          "summary": "10 × cafe within 1 mi of Lands End Lookout"
         },
         {
-          "tool": "search_near_place",
+          "tool": "read_reviews",
           "input": {
-            "anchor_name": "Mt. Davidson Vista Point",
-            "anchor_lat": 37.7384531,
-            "anchor_lng": -122.4531814,
-            "radius_miles": 1,
-            "kinds": [
-              "cafe"
-            ]
+            "name": "Mount Davidson",
+            "lat": 37.7383,
+            "lng": -122.4544
           },
           "ok": true,
-          "summary": "10 × cafe within 1 mi of Mt. Davidson Vista Point ⚠ The curated places could not be read (PGlite failed to initialize properly), so this search covers OpenStreetMap only."
+          "summary": "Mount Davidson — no review source configured"
         },
         {
-          "tool": "search_near_place",
+          "tool": "read_reviews",
           "input": {
-            "anchor_name": "Lands End Point",
-            "anchor_lat": 37.7877384,
-            "anchor_lng": -122.5056631,
-            "radius_miles": 1,
-            "kinds": [
-              "cafe"
-            ]
+            "name": "Lands End Lookout",
+            "lat": 37.78,
+            "lng": -122.5077
           },
           "ok": true,
-          "summary": "10 × cafe within 1 mi of Lands End Point ⚠ The curated places could not be read (PGlite failed to initialize properly), so this search covers OpenStreetMap only."
+          "summary": "Lands End Lookout — no review source configured"
+        },
+        {
+          "tool": "read_reviews",
+          "input": {
+            "name": "Inspiration Point",
+            "lat": 37.7922232,
+            "lng": -122.4582622
+          },
+          "ok": true,
+          "summary": "Inspiration Point — no review source configured"
         }
       ]
     },
     "Somewhere quiet to read for two hours this afternoon, walking distance.": {
-      "answer": "It's almost midnight, so I've taken \"this afternoon\" to mean Wednesday, December 30, near your spot in central San Francisco. Go to the Main Library: it's 0.35 miles away, listed as open 9:00–20:00 on Wednesdays, and a library is your best bet for quiet. Prelinger Library is a smaller alternative, and the three cafés are fallbacks I can't vouch for on noise. Stay indoors, as it looks about 9–11°C and breezy with a 54% chance of rain.",
+      "answer": "Go to the Main Library, about 0.35 miles from you in the Civic Center area of San Francisco: its listed Wednesday hours are 09:00–20:00, so two hours this afternoon fits easily. Stay indoors, as the forecast is 9–11°C, breezy, with a 54% chance of rain. I couldn't get reviews, so I've ranked these as libraries on likely quiet, hours and distance.",
       "picks": [
         {
           "name": "San Francisco Public Library - Main Library",
-          "kind": "library",
           "lat": 37.7791272,
           "lng": -122.4157709,
-          "distanceMiles": 0.35,
+          "kind": "library",
           "distance_miles": 0.35,
           "opening_hours": "Su 12:00-18:00; Mo 09:00-18:00; Tu-Th 09:00-20:00; Fr 12:00-18:00; Sa 10:00-18:00; PH off",
-          "website": "https://sfpl.org/locations/main-library",
           "phone": "+1 415-557-4400",
-          "why": "A public library close by, with listed hours that cover the whole afternoon."
+          "website": "https://sfpl.org/locations/main-library",
+          "why": "The closest public library found, and open all afternoon on Wednesday."
         },
         {
           "name": "Prelinger Library",
-          "kind": "library",
           "lat": 37.7752393,
           "lng": -122.4095031,
+          "kind": "library",
           "distance_miles": 0.54,
           "opening_hours": "Tu 11:00-17:00; We 12:30-19:00; Su 13:30-16:00",
           "website": "https://prelingerlibrary.org/",
-          "why": "An independent library listed as open 12:30–19:00 on Wednesdays; check its site for holiday-week closures and visitor rules."
+          "why": "A small independent library listed as open Wednesday from 12:30; check its site for holiday closures and visitor rules before going."
         },
         {
-          "name": "The Center SF Tea House",
-          "kind": "cafe",
-          "lat": 37.7745253,
-          "lng": -122.4306476,
-          "distance_miles": 0.61,
-          "opening_hours": "Tu-Su 14:00-22:00",
-          "why": "A tea house open from 14:00 into the evening, so two hours fit easily; I'm guessing it's calmer than a coffee counter."
+          "name": "Eureka Valley / Harvey Milk Memorial Branch Library",
+          "lat": 37.7640473,
+          "lng": -122.4319056,
+          "kind": "library",
+          "distance_miles": 1.01,
+          "opening_hours": "Mo,Sa 10:00-18:00; Tu-Th 10:00-20:00; Fr 13:00-18:00; Su 13:00-17:00",
+          "phone": "+1 415 3555616",
+          "website": "https://sfpl.org/locations/eureka-valley",
+          "why": "A branch library open all afternoon, if you don't mind a longer walk."
         },
         {
-          "name": "Cafe Réveille",
-          "kind": "cafe",
-          "lat": 37.7710569,
-          "lng": -122.432071,
-          "distance_miles": 0.74,
-          "opening_hours": "Mo-Su 07:00-19:30",
-          "website": "https://www.cafereveille.com/lowerhaight",
-          "phone": "+1 415-789-6258",
-          "why": "A café fallback open until 19:30."
-        },
-        {
-          "name": "Duboce Park Cafe",
-          "kind": "cafe",
-          "lat": 37.769195,
-          "lng": -122.4315398,
-          "distance_miles": 0.77,
-          "opening_hours": "Mo-Fr 07:00-17:00; Sa 07:30-17:00; Su 08:00-17:00",
-          "website": "https://parkcafelife.com/locations/duboce-park-cafe/",
-          "why": "A café fallback open until 17:00, so arrive by 15:00."
+          "name": "Western Addition Branch Library",
+          "lat": 37.7841234,
+          "lng": -122.4375667,
+          "kind": "library",
+          "distance_miles": 1.18,
+          "phone": "+1 415 3555727",
+          "website": "https://sfpl.org/locations/western-addition",
+          "why": "Another public branch, but the farthest away and with no hours in the data, so check first."
         }
       ],
       "unverified": [
-        "Quietness and crowding: reviews were unavailable. The libraries are picked because libraries are usually quiet, and the cafés are guesses.",
-        "Holiday-week hours: the listed hours are from OpenStreetMap and may not reflect changes around New Year.",
-        "Seating, and whether you can stay two hours at the cafés or the tea house.",
-        "Distances are as returned by the search and your actual walking route may be longer."
+        "How quiet or busy any of these will be: no reviews were available, and I'm assuming libraries are quieter than cafés.",
+        "Holiday-week changes: the hours come from OpenStreetMap and may not reflect closures around New Year.",
+        "Seating and public access, especially at the Prelinger Library.",
+        "Distances are as listed by the search and may be straight-line, so the actual walk could be longer."
       ],
       "excluded": [
-        "Parks and outdoor spots: rain is a real possibility and it will be cool and breezy.",
-        "Far West Library and Erik Erikson Library: no hours or website listed, so I can't tell whether you can walk in.",
-        "Other cafés: many close early or have no listed hours, and I had no way to tell which are quiet."
+        "Parks and gardens: rain is possible and it will be chilly and breezy.",
+        "Cafés: there are many nearby, but I can't check which are quiet enough to read in.",
+        "Far West, Erik Erikson, St Francis Memorial Hospital and Alice Phelan Sullivan libraries: they appear to be specialist or institutional, and I couldn't confirm they suit drop-in reading."
       ],
       "steps": [
         {
@@ -253,37 +263,38 @@
             "kinds": [
               "library",
               "cafe",
-              "park",
-              "garden"
+              "garden",
+              "park"
             ],
             "limit": 60
           },
           "ok": true,
-          "summary": "60 × library/cafe/park/garden within 1 mi ⚠ The curated places could not be read (PGlite failed to initialize properly), so this search covers OpenStreetMap only."
+          "summary": "60 × library/cafe/garden/park within 1 mi"
         },
         {
           "tool": "get_weather",
           "input": {
             "lat": 37.7749,
             "lng": -122.4194,
-            "start": "2026-12-30T13:00",
+            "start": "2026-12-30T12:00",
             "end": "2026-12-30T17:00"
           },
           "ok": true,
-          "summary": "2026-12-30T13:00 — 9.4–11°C, breezy, 54% chance of rain"
+          "summary": "2026-12-30T12:00 — 9.4–11.2°C, breezy, 54% chance of rain"
         },
         {
           "tool": "search_places",
           "input": {
             "lat": 37.7749,
             "lng": -122.4194,
-            "radius_miles": 1,
+            "radius_miles": 1.2,
             "kinds": [
               "library"
-            ]
+            ],
+            "limit": 60
           },
           "ok": true,
-          "summary": "4 × library within 1 mi ⚠ The curated places could not be read (PGlite failed to initialize properly), so this search covers OpenStreetMap only."
+          "summary": "8 × library within 1.2 mi"
         },
         {
           "tool": "read_reviews",
@@ -308,131 +319,85 @@
         {
           "tool": "read_reviews",
           "input": {
-            "name": "The Center SF Tea House",
-            "lat": 37.7745253,
-            "lng": -122.4306476
+            "name": "Eureka Valley / Harvey Milk Memorial Branch Library",
+            "lat": 37.7640473,
+            "lng": -122.4319056
           },
           "ok": true,
-          "summary": "The Center SF Tea House — no review source configured"
+          "summary": "Eureka Valley / Harvey Milk Memorial Branch Library — no review source configured"
+        },
+        {
+          "tool": "read_reviews",
+          "input": {
+            "name": "Western Addition Branch Library",
+            "lat": 37.7841234,
+            "lng": -122.4375667
+          },
+          "ok": true,
+          "summary": "Western Addition Branch Library — no review source configured"
         }
       ]
     },
     "Best spot to watch the sunset tonight if the sky cooperates.": {
-      "answer": "The sunset in San Francisco on Wednesday, Dec 30 doesn't look promising: the forecast for 4–5:30pm shows 100% low cloud and 100% high cloud, a 39% chance of rain, and a breezy 9–11°C. If it does clear, I'd go to Lands End Point for an open western horizon, ideally there by about 4:30. Thursday is calmer but still 95% low cloud, so it's not a clearly better bet.",
+      "answer": "I searched San Francisco, and the sky probably won't cooperate this evening (Wednesday the 30th): 100% low and high cloud, 55% chance of rain, about 9–11°C and breezy from 4 to 6pm. If it unexpectedly clears, go to Lands End Lookout; otherwise have a drink at The View Lounge and treat any colour as a bonus. Thursday the 31st doesn't look much better (92% low cloud, 41% chance of rain).",
       "picks": [
         {
-          "name": "Lands End Point",
-          "lat": 37.7877384,
-          "lng": -122.5056631,
+          "name": "Lands End Lookout",
+          "lat": 37.78,
+          "lng": -122.5077,
           "kind": "viewpoint",
-          "distance_miles": 4.79,
-          "why": "My first choice for a sunset over the ocean, on the city's northwest edge."
+          "distance_miles": 4.84,
+          "why": "My first choice if it clears, on the western edge of the city; the lot fills early on clear evenings and the coastal trail is lit only at the visitor centre end."
         },
         {
-          "name": "The Parapet",
-          "lat": 37.7778534,
-          "lng": -122.5121831,
+          "name": "Grand View Park",
+          "lat": 37.7556,
+          "lng": -122.474,
           "kind": "viewpoint",
-          "distance_miles": 5.07,
-          "why": "On the far western edge of the city, so likely an open view toward the sunset."
+          "distance_miles": 3.27,
+          "why": "A high-up alternative if you don't mind 163 steps; there's just a bench and the view at the top."
         },
         {
-          "name": "Eagle's Point Overlook",
-          "lat": 37.7867323,
-          "lng": -122.494814,
-          "kind": "viewpoint",
-          "distance_miles": 4.2,
-          "why": "A northwestern coastal overlook that should catch evening light over the water and toward the Golden Gate."
-        },
-        {
-          "name": "Immigrant Point Overlook",
-          "lat": 37.7961682,
-          "lng": -122.477875,
-          "kind": "viewpoint",
-          "distance_miles": 3.51,
-          "website": "https://presidio.gov/explore/attractions/immigrant-point-overlook",
-          "why": "A Presidio overlook on the ocean side, and a shorter trip than Lands End."
-        },
-        {
-          "name": "Pacific Overlook",
-          "lat": 37.8008203,
-          "lng": -122.4779624,
-          "kind": "viewpoint",
-          "distance_miles": 3.67,
-          "why": "Another Presidio coastal overlook that should face out toward the Pacific."
-        },
-        {
-          "name": "Hawk Hill",
-          "lat": 37.8285523,
-          "lng": -122.498775,
-          "kind": "viewpoint",
-          "distance_miles": 5.7,
-          "why": "A high point across the Golden Gate, good for bridge and ocean views if the low cloud lifts."
-        },
-        {
-          "name": "Golden Gate Bridge Lookout",
-          "lat": 37.82872,
-          "lng": -122.4860027,
-          "kind": "viewpoint",
-          "distance_miles": 5.2,
-          "why": "On Conzelman Road across the bridge, for a sunset with the bridge in view."
-        },
-        {
-          "name": "Golden Gate Overlook",
-          "lat": 37.8040128,
-          "lng": -122.4766999,
-          "kind": "viewpoint",
-          "distance_miles": 3.72,
-          "why": "A Presidio option if you care more about the bridge than the sun meeting the ocean."
-        },
-        {
-          "name": "Christmas Tree Point",
-          "lat": 37.7549299,
-          "lng": -122.4466425,
-          "kind": "viewpoint",
-          "distance_miles": 2.03,
-          "why": "A closer, elevated viewpoint, though the western view may be more limited than on the coast."
-        },
-        {
-          "name": "Mt. Davidson Vista Point",
-          "lat": 37.7384531,
-          "lng": -122.4531814,
-          "kind": "viewpoint",
-          "distance_miles": 3.12,
-          "why": "High ground inland, mainly worth it for city views in evening light."
-        },
-        {
-          "name": "Top of the Mark",
-          "lat": 37.7916237,
-          "lng": -122.4104078,
-          "kind": "bar",
-          "distance_miles": 1.26,
-          "opening_hours": "We-Sa 17:00-21:30 open \"appetizers available\" || We-Sa 16:30-23:30 open; Su,Mo-Tu off",
-          "website": "https://www.ihg.com/intercontinental/hotels/us/en/san-francisco/sfoha/hoteldetail/top-of-the-mark",
-          "why": "An indoor fallback for wind or rain; it's listed as open Wednesdays, but check the start time because the listing is ambiguous."
+          "name": "Ocean Beach",
+          "lat": 37.7594,
+          "lng": -122.5107,
+          "kind": "beach",
+          "distance_miles": 5.1,
+          "why": "Open west-facing shoreline for a sun-into-the-sea sunset, but it's the foggiest spot on the curated list, so check before driving out."
         },
         {
           "name": "The View Lounge",
           "lat": 37.7854136,
           "lng": -122.4043265,
-          "kind": "bar",
+          "kind": "bar with a view",
           "distance_miles": 1.1,
+          "why": "The indoor fallback for a wet evening, listed as open from 4pm daily.",
           "opening_hours": "Mo-Su 16:00-24:00",
           "website": "https://www.sfmarquis.com/theview",
-          "phone": "+1 415-896-1600",
-          "why": "The closest indoor fallback, listed as open from 4pm, before sunset."
+          "phone": "+1 415-896-1600"
+        },
+        {
+          "name": "Top of the Mark",
+          "lat": 37.7916237,
+          "lng": -122.4104078,
+          "kind": "bar with a view",
+          "distance_miles": 1.26,
+          "why": "Another indoor view, open Wednesdays, though its listing gives two different opening times (4:30 or 5pm).",
+          "opening_hours": "We-Sa 17:00-21:30 open \"appetizers available\" || We-Sa 16:30-23:30 open; Su,Mo-Tu off",
+          "website": "https://www.ihg.com/intercontinental/hotels/us/en/san-francisco/sfoha/hoteldetail/top-of-the-mark"
         }
       ],
       "unverified": [
-        "Which way each spot faces and how open the horizon is: this is my judgement from location and general knowledge, not from the search data.",
-        "Sunset at around 5pm is my general knowledge; the forecast tool doesn't give sunset times.",
-        "Access, parking, closing times and crowds at the outdoor spots weren't checked, and reviews were unavailable.",
-        "The weather is a citywide forecast; fog and cloud on the coast or across the bridge may differ.",
-        "Whether either bar has a west-facing window seat, needs a reservation or has special New Year's week hours."
+        "Sunset is around 5pm as a general estimate; my tools don't give the exact time.",
+        "Reviews weren't available, so I couldn't check crowds or atmosphere.",
+        "Which way each spot or bar window faces, and how good its sunset view is, is my inference from location and type.",
+        "Holiday-week hours and any reservation or cover rules at the two bars aren't confirmed, so check their sites."
       ],
       "excluded": [
-        "Inspiration Point and the Bay Bridge viewpoint: I expect their main views face east or across the bay, away from the sunset.",
-        "Zoo viewpoints and Alcatraz: these depend on admission or a tour, so they're poor choices for a casual sunset."
+        "Twin Peaks: exposed, windy and colder than downtown, a poor bet in this forecast",
+        "Tank Hill: its note says it's better for the glow on buildings than for the sunset itself",
+        "Treasure Island Overlook: better for the city after sunset than for the sun",
+        "Marshall's Beach: steep steps back up in the dark, with rain likely"
       ],
       "steps": [
         {
@@ -441,17 +406,17 @@
             "lat": 37.7749,
             "lng": -122.4194,
             "start": "2026-12-30T16:00",
-            "end": "2026-12-30T17:30"
+            "end": "2026-12-30T18:00"
           },
           "ok": true,
-          "summary": "2026-12-30T16:00 — 9.4–10.8°C, breezy"
+          "summary": "2026-12-30T16:00 — 8.5–10.8°C, breezy, 55% chance of rain"
         },
         {
           "tool": "search_places",
           "input": {
             "lat": 37.7749,
             "lng": -122.4194,
-            "radius_miles": 6,
+            "radius_miles": 7,
             "kinds": [
               "viewpoint",
               "beach"
@@ -459,27 +424,7 @@
             "limit": 60
           },
           "ok": true,
-          "summary": "29 × viewpoint/beach within 6 mi ⚠ The curated places could not be read (PGlite failed to initialize properly), so this search covers OpenStreetMap only."
-        },
-        {
-          "tool": "read_reviews",
-          "input": {
-            "name": "Immigrant Point Overlook",
-            "lat": 37.7961682,
-            "lng": -122.477875
-          },
-          "ok": true,
-          "summary": "Immigrant Point Overlook — no review source configured"
-        },
-        {
-          "tool": "read_reviews",
-          "input": {
-            "name": "Lands End Point",
-            "lat": 37.7877384,
-            "lng": -122.5056631
-          },
-          "ok": true,
-          "summary": "Lands End Point — no review source configured"
+          "summary": "45 × viewpoint/beach within 7 mi"
         },
         {
           "tool": "get_weather",
@@ -487,10 +432,40 @@
             "lat": 37.7749,
             "lng": -122.4194,
             "start": "2026-12-31T16:00",
-            "end": "2026-12-31T17:30"
+            "end": "2026-12-31T18:00"
           },
           "ok": true,
-          "summary": "2026-12-31T16:00 — 10.5–11.9°C, calm, 41% chance of rain"
+          "summary": "2026-12-31T16:00 — 8.1–11.9°C, breezy, 41% chance of rain"
+        },
+        {
+          "tool": "read_reviews",
+          "input": {
+            "name": "Lands End Lookout",
+            "lat": 37.78,
+            "lng": -122.5077
+          },
+          "ok": true,
+          "summary": "Lands End Lookout — no review source configured"
+        },
+        {
+          "tool": "read_reviews",
+          "input": {
+            "name": "Grand View Park",
+            "lat": 37.7556,
+            "lng": -122.474
+          },
+          "ok": true,
+          "summary": "Grand View Park — no review source configured"
+        },
+        {
+          "tool": "read_reviews",
+          "input": {
+            "name": "The View Lounge",
+            "lat": 37.7854136,
+            "lng": -122.4043265
+          },
+          "ok": true,
+          "summary": "The View Lounge — no review source configured"
         }
       ]
     }

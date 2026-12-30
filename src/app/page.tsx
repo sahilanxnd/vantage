@@ -42,8 +42,8 @@ export default async function LandingPage() {
             fontSize: 18.5, lineHeight: 1.62, color: "#C9BCA8", maxWidth: 540, margin: 0,
           }}>
             {user
-              ? "Ask for the kind of evening you want and it will name three real places you can reach before the light goes — then keep the conversation going from there."
-              : "Tell Vantage what kind of evening you want. It checks the light, the cloud, the wind and the hour where you are — then names three real places you can actually get to before it\u2019s gone."}
+              ? "Ask for the kind of evening you want and it will name real places you can reach before the light goes — then keep the conversation going from there."
+              : "Tell Vantage what kind of evening you want. It checks the light, the cloud, the wind and the hour where you are — then names every real place you can actually get to before it\u2019s gone."}
           </p>
 
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 4 }}>
@@ -99,7 +99,7 @@ export default async function LandingPage() {
         display: "flex", justifyContent: "space-between", gap: 20, flexWrap: "wrap",
         fontSize: 13.5, color: "var(--dim)",
       }}>
-        <span>No feed. No swiping. Three places and a reason for each.</span>
+        <span>No feed. No swiping. Real places, and a reason for each.</span>
         <span>Map data © OpenStreetMap contributors</span>
       </div>
     </div>

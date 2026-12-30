@@ -15,3 +15,6 @@ _backups/
 
 # Class presentation, not code
 *.pptx
+
+# Scratch folder for files moved aside during debugging
+_stale/

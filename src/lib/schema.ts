@@ -49,3 +49,18 @@ export const savedPlaces = pgTable(
 export type Place = typeof places.$inferSelect;
 export type User = typeof users.$inferSelect;
 export type SavedPlace = typeof savedPlaces.$inferSelect;
+
+/**
+ * Daily query counts for the public site. One row per visitor per day.
+ * `visitor` is a salted hash of an IP address, never the address — see
+ * rateLimit.ts for why that distinction matters.
+ */
+export const rateLimits = pgTable("rate_limits", {
+  id: text("id").primaryKey(),
+  visitor: text("visitor").notNull(),
+  day: text("day").notNull(),
+  count: integer("count").notNull().default(0),
+  updatedAt: bigint("updated_at", { mode: "number" }).notNull(),
+});
+
+export type RateLimit = typeof rateLimits.$inferSelect;

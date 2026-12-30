@@ -6,7 +6,7 @@
   --line-soft: rgba(245, 239, 230, 0.10);
   --text: #F5EFE6;
   --muted: #A99C8A;
-  --dim: #6F6659;
+  --dim: #867B6C;   /* 4.54:1 on --bg — #6F6659 was 3.33:1, below WCAG AA */
   --amber: #F0A24B;
   --amber-soft: rgba(240, 162, 75, 0.14);
   --dusk: #7BA6F5;
@@ -90,3 +90,45 @@ a { color: inherit; text-decoration: none; }
 .maplibregl-ctrl-attrib a { color: var(--dim) !important; }
 .maplibregl-popup-content { background: transparent; padding: 0; box-shadow: none; }
 .maplibregl-popup-tip { display: none; }
+
+/* Ask workspace: chat beside the map on a laptop, chat only on a phone. */
+@media (max-width: 900px) {
+  .ws-chat { width: 100% !important; border-right: none !important; }
+  .ws-map { display: none !important; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.25; }
+}
+
+/* ---------------------------------------------------------------- phones */
+
+/* 100vh on a phone includes the browser chrome, so a full-height layout gets
+   its bottom cut off behind the URL bar. dvh tracks the visible area. The vh
+   line stays first as the fallback for browsers that lack dvh. */
+.ws-shell { height: calc(100vh - 64px); height: calc(100dvh - 64px); }
+
+@media (max-width: 640px) {
+  .shell { padding: 0 18px; }
+
+  /* Display type set for a laptop overflows a narrow screen. */
+  h1.serif { font-size: clamp(26px, 8vw, 38px) !important; line-height: 1.12 !important; }
+
+  /* Touch targets: 44px is the smallest reliably tappable height. */
+  .btn { padding: 13px 20px; }
+  .chip { padding: 11px 16px; font-size: 14px; }
+
+  /* Horizontal rows of chips scroll rather than wrapping into a tall stack. */
+  .chip-row {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip-row > * { flex: 0 0 auto; }
+}
+
+/* iOS zooms the page in when a focused input is under 16px. */
+@media (max-width: 640px) {
+  .input, input, textarea, select { font-size: 16px; }
+}

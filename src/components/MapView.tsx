@@ -95,10 +95,13 @@ function pinElement(highlight: boolean) {
 export default function MapView({
   places,
   picks,
+  agentPlaces = [],
 }: {
+  /** Results handed over from /ask — real places that aren't in our database. */
   places: MapPlace[];
   /** slugs of tonight's three — these get the amber pins */
   picks: string[];
+  agentPlaces?: MapPlace[];
 }) {
   const holder = useRef<HTMLDivElement>(null);
   const map = useRef<MLMap | null>(null);
@@ -194,8 +197,13 @@ export default function MapView({
     if (!m || !ready) return;
 
     markers.current.forEach((mk) => mk.remove());
-    markers.current = places.map((p) => {
-      const el = pinElement(picks.includes(p.slug));
+
+    // Agent results first so they win on any coordinate collision.
+    const all = [...agentPlaces, ...places];
+
+    markers.current = all.map((p) => {
+      const isAgentResult = agentPlaces.some((a) => a.id === p.id);
+      const el = pinElement(isAgentResult || picks.includes(p.slug));
       el.addEventListener("click", (e) => {
         e.stopPropagation();
         flyToPlace(p);
@@ -204,7 +212,15 @@ export default function MapView({
         .setLngLat([p.lng, p.lat])
         .addTo(m);
     });
-  }, [places, picks, ready, flyToPlace]);
+  }, [places, picks, agentPlaces, ready, flyToPlace]);
+
+  // Arriving from /ask with results: show the first one straight away rather
+  // than making someone hunt for their own search on a map of everything.
+  useEffect(() => {
+    if (!ready || !agentPlaces.length) return;
+    const t = setTimeout(() => flyToPlace(agentPlaces[0]), 600);
+    return () => clearTimeout(t);
+  }, [ready, agentPlaces, flyToPlace]);
 
   function useMyLocation() {
     if (!navigator.geolocation) {
@@ -316,10 +332,17 @@ export default function MapView({
                 }}>{t}</span>
               ))}
             </div>
-            <Link href={`/spot/${selected.slug}`} className="btn btn-primary"
-                  style={{ marginTop: 4, fontSize: 14.5 }}>
-              Open full details
-            </Link>
+            {selected.slug ? (
+              <Link href={`/spot/${selected.slug}`} className="btn btn-primary"
+                    style={{ marginTop: 4, fontSize: 14.5 }}>
+                Open full details
+              </Link>
+            ) : (
+              <span style={{ fontSize: 12.5, color: "var(--dim)", marginTop: 2 }}>
+                From OpenStreetMap — not one of our curated places, so there is no
+                detail page for it yet.
+              </span>
+            )}
           </div>
         )}
       </div>

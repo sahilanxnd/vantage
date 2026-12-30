@@ -6,3 +6,12 @@ vantage-db/
 *.db
 *.db-journal
 .DS_Store
+
+# Build cache
+tsconfig.tsbuildinfo
+
+# Old file versions kept locally while refactoring — not part of the project
+_backups/
+
+# Class presentation, not code
+*.pptx

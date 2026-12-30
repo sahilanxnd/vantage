@@ -35,6 +35,20 @@ export async function setPrefs(userId: string, prefs: unknown) {
   await db.update(users).set({ prefs: JSON.stringify(prefs) }).where(eq(users.id, userId));
 }
 
+
+export async function findUserProfile(userId: string) {
+  const db = await getDb();
+  const rows = await db
+    .select({
+      id: users.id, email: users.email, name: users.name,
+      prefs: users.prefs, createdAt: users.createdAt,
+    })
+    .from(users)
+    .where(eq(users.id, userId))
+    .limit(1);
+  return rows[0] ?? null;
+}
+
 /* --------------------------------------------------------------- places */
 
 export async function listPlaces() {

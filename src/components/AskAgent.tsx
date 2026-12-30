@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
+import Link from "next/link";
+import { buildMapHref } from "@/lib/mapLink";
 
 type Pick_ = {
   name: string; lat: number; lng: number; kind: string;
@@ -37,6 +39,19 @@ export default function AskAgent() {
     lat: 37.7749, lng: -122.4194, label: "San Francisco",
   });
   const [locating, setLocating] = useState(false);
+  const [stopped, setStopped] = useState(false);
+
+  // Holds the in-flight request so it can genuinely be cancelled. Without this,
+  // "stop" would only hide the spinner while the request kept running and
+  // eventually wrote its answer over whatever the user had moved on to.
+  const inFlight = useRef<AbortController | null>(null);
+
+  function stop() {
+    inFlight.current?.abort();
+    inFlight.current = null;
+    setBusy(false);
+    setStopped(true);
+  }
 
   function useMyLocation() {
     if (!navigator.geolocation) return;
@@ -52,34 +67,46 @@ export default function AskAgent() {
   }
 
   async function ask(q?: string) {
+    if (busy) return;                       // one question at a time
     const message = (q ?? text).trim();
     if (message.length < 3) return;
+
+    const controller = new AbortController();
+    inFlight.current = controller;
+
     setText(message);
     setBusy(true);
+    setStopped(false);
     setError(null);
     setResult(null);
 
-    const res = await fetch("/api/agent", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message,
-        lat: where.lat,
-        lng: where.lng,
-        placeLabel: where.label,
-        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-      }),
-    }).catch(() => null);
+    try {
+      const res = await fetch("/api/agent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message,
+          lat: where.lat,
+          lng: where.lng,
+          placeLabel: where.label,
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        }),
+        signal: controller.signal,
+      });
 
-    if (!res) {
+      const body = await res.json().catch(() => ({}));
+      if (controller.signal.aborted) return;           // user moved on
+      if (!res.ok) setError(body.error ?? "That didn't work.");
+      else setResult(body);
+    } catch (e) {
+      if ((e as Error)?.name === "AbortError") return; // stopping isn't failing
       setError("Could not reach the server.");
-      setBusy(false);
-      return;
+    } finally {
+      if (inFlight.current === controller) {
+        inFlight.current = null;
+        setBusy(false);
+      }
     }
-    const body = await res.json().catch(() => ({}));
-    if (!res.ok) setError(body.error ?? "That didn't work.");
-    else setResult(body);
-    setBusy(false);
   }
 
   return (
@@ -92,16 +119,37 @@ export default function AskAgent() {
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask(); }}
           placeholder="Tell me what kind of evening you want, in your own words…"
-          style={{ resize: "vertical", lineHeight: 1.6 }}
+          readOnly={busy}
+          aria-busy={busy}
+          style={{
+            resize: "vertical", lineHeight: 1.6,
+            // readOnly rather than disabled: the question stays legible while
+            // it runs, which matters when an answer takes twenty seconds.
+            opacity: busy ? 0.6 : 1,
+            cursor: busy ? "not-allowed" : "text",
+          }}
         />
         <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-          <button className="btn btn-primary" onClick={() => ask()} disabled={busy || text.trim().length < 3}>
-            {busy ? "Working…" : "Ask"}
-          </button>
-          <button className="chip" onClick={useMyLocation} disabled={locating}>
-            {locating ? "Finding you…" : `Searching near ${where.label}`}
-          </button>
-          <span style={{ fontSize: 12.5, color: "var(--dim)" }}>⌘/Ctrl + Enter</span>
+          {busy ? (
+            <>
+              <button className="btn btn-ghost" onClick={stop}>
+                Stop and ask something else
+              </button>
+              <span style={{ fontSize: 13, color: "var(--muted)" }}>
+                Working… you can stop any time.
+              </span>
+            </>
+          ) : (
+            <>
+              <button className="btn btn-primary" onClick={() => ask()} disabled={text.trim().length < 3}>
+                Ask
+              </button>
+              <button className="chip" onClick={useMyLocation} disabled={locating}>
+                {locating ? "Finding you…" : `Searching near ${where.label}`}
+              </button>
+              <span style={{ fontSize: 12.5, color: "var(--dim)" }}>⌘/Ctrl + Enter</span>
+            </>
+          )}
         </div>
       </div>
 
@@ -109,7 +157,7 @@ export default function AskAgent() {
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <span className="label">Try one</span>
           {EXAMPLES.map((e) => (
-            <button key={e} onClick={() => ask(e)} className="card"
+            <button key={e} onClick={() => ask(e)} disabled={busy} className="card"
                     style={{ textAlign: "left", padding: "13px 16px", fontSize: 14.5,
                              color: "var(--muted)", lineHeight: 1.55, cursor: "pointer", font: "inherit" }}>
               {e}
@@ -125,6 +173,12 @@ export default function AskAgent() {
             Reading your request, checking the forecast, then searching for real places.
             A chained question can take twenty seconds or so.
           </span>
+        </div>
+      )}
+
+      {stopped && !busy && !result && (
+        <div className="card" style={{ padding: "16px 20px", fontSize: 14.5, color: "var(--muted)" }}>
+          Stopped. Ask something else whenever you&rsquo;re ready &mdash; nothing was saved.
         </div>
       )}
 
@@ -152,6 +206,13 @@ export default function AskAgent() {
             {result.answer}
           </p>
 
+          {result.picks.length > 0 && (
+            <Link href={buildMapHref(result.picks, 0)} className="btn btn-primary"
+                  style={{ alignSelf: "flex-start", fontSize: 14.5 }}>
+              Show all {result.picks.length} on the map
+            </Link>
+          )}
+
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {result.picks.map((p, i) => (
               <div key={p.name + i} className="card" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: 10 }}>
@@ -174,11 +235,10 @@ export default function AskAgent() {
                   </div>
                 )}
 
-                <a href={`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lng}#map=17/${p.lat}/${p.lng}`}
-                   target="_blank" rel="noreferrer"
-                   style={{ fontSize: 13, color: "var(--amber)", fontWeight: 600 }}>
-                  See it on the map ↗
-                </a>
+                <Link href={buildMapHref(result.picks, i)}
+                      style={{ fontSize: 13, color: "var(--amber)", fontWeight: 600 }}>
+                  See it on the Vantage map →
+                </Link>
               </div>
             ))}
           </div>

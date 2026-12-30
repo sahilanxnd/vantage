@@ -30,7 +30,7 @@ export default async function TonightPage() {
     weather = undefined; // ranker drops the weather gate and says so
   }
 
-  const { picks, ranked, hiddenNote, conditionLine } = rankPlaces(places, {
+  const { picks, ranked, hiddenNote, unmetNote, conditionLine } = rankPlaces(places, {
     now,
     origin: ORIGIN,
     weather,
@@ -54,6 +54,19 @@ export default async function TonightPage() {
       <p style={{ fontSize: 14.5, color: "var(--muted)", maxWidth: 640, lineHeight: 1.6, margin: "14px 0 30px" }}>
         {conditionLine}
       </p>
+
+      {unmetNote && (
+        <div style={{
+          background: "rgba(123,166,245,0.07)", border: "1px solid rgba(123,166,245,0.28)",
+          borderRadius: 14, padding: "15px 18px", margin: "0 0 26px",
+          display: "flex", flexDirection: "column", gap: 10, alignItems: "flex-start",
+        }}>
+          <span style={{ fontSize: 14.5, lineHeight: 1.6, color: "#BFCBE0" }}>{unmetNote}</span>
+          <Link href="/ask" className="btn btn-primary" style={{ fontSize: 14 }}>
+            Search real venues instead
+          </Link>
+        </div>
+      )}
 
       <div className="grid-cards">
         {picks.map((r, i) => (

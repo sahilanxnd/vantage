@@ -1,0 +1,460 @@
+{
+  "capturedAt": "2026-12-30T06:33:38.516Z",
+  "origin": {
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "label": "San Francisco"
+  },
+  "answers": {
+    "A hiking trail for Sunday morning that isn't too windy, and a coffee shop within a mile of the trailhead.": {
+      "answer": "Sunday, January 3 doesn't look good in San Francisco: from 7am to noon there's a 90% chance of rain, with wind averaging 20 km/h and peaking near 32. Saturday morning is much drier (9% chance of rain) but windier, averaging 34 km/h and peaking near 38. If you're set on Sunday, I'd do a short outing from Inspiration Point and get coffee at Q Specialty Coffee, 0.52 miles away and listed as open from 7am on Sundays.",
+      "picks": [
+        {
+          "name": "Inspiration Point",
+          "kind": "possible trailhead",
+          "lat": 37.7922232,
+          "lng": -122.4582622,
+          "distance_miles": 2.44,
+          "why": "My first choice for a short walk, with several cafes within a mile.",
+          "nearby": [
+            {
+              "name": "Q Specialty Coffee (Su 07:00-18:00)",
+              "kind": "cafe",
+              "distance_miles": 0.52
+            },
+            {
+              "name": "Peet's Coffee (daily 06:00-19:00)",
+              "kind": "cafe",
+              "distance_miles": 0.58
+            },
+            {
+              "name": "Il Parco (daily 08:00-19:00)",
+              "kind": "cafe",
+              "distance_miles": 0.68
+            }
+          ]
+        },
+        {
+          "name": "Strawberry Hill",
+          "kind": "possible trailhead",
+          "lat": 37.7686676,
+          "lng": -122.4755124,
+          "distance_miles": 3.09,
+          "why": "A second option for a short outing, with plenty of cafes close by if the rain cuts it short.",
+          "nearby": [
+            {
+              "name": "Hollow",
+              "kind": "cafe",
+              "distance_miles": 0.37
+            },
+            {
+              "name": "Sunset Commons",
+              "kind": "cafe",
+              "distance_miles": 0.34
+            },
+            {
+              "name": "Starbucks",
+              "kind": "cafe",
+              "distance_miles": 0.36
+            }
+          ]
+        },
+        {
+          "name": "Lands End Point",
+          "kind": "possible trailhead",
+          "lat": 37.7877384,
+          "lng": -122.5056631,
+          "distance_miles": 4.79,
+          "why": "A coastal option to save for a drier, calmer day, as I expect it to be more exposed.",
+          "nearby": [
+            {
+              "name": "Legion of Honor Café",
+              "kind": "cafe",
+              "distance_miles": 0.33
+            },
+            {
+              "name": "Koolah Cafe (daily 07:00-16:00)",
+              "kind": "cafe",
+              "distance_miles": 0.87
+            }
+          ]
+        }
+      ],
+      "unverified": [
+        "My search finds parks and viewpoints, not trails, so I haven't confirmed that any of these is an official trailhead or how long or difficult the walks are.",
+        "The wind and rain figures are one citywide forecast, not specific to each spot. How sheltered each place is, including my view that Lands End is more exposed, is my own guess.",
+        "The forecast is five days out, so check again on Saturday.",
+        "I haven't checked trail conditions or mud, and listed cafe hours may differ over the New Year weekend. I didn't read cafe reviews."
+      ],
+      "excluded": [
+        "Hawk Hill and the Golden Gate Bridge viewpoints: I guessed they would be too exposed for a windy, wet morning."
+      ],
+      "steps": [
+        {
+          "tool": "get_weather",
+          "input": {
+            "lat": 37.7749,
+            "lng": -122.4194,
+            "start": "2027-01-03T07:00",
+            "end": "2027-01-03T12:00"
+          },
+          "ok": true,
+          "summary": "2027-01-03T07:00 — 12–13.5°C, windy, 90% chance of rain"
+        },
+        {
+          "tool": "search_places",
+          "input": {
+            "lat": 37.7749,
+            "lng": -122.4194,
+            "radius_miles": 8,
+            "kinds": [
+              "park",
+              "viewpoint"
+            ],
+            "limit": 60
+          },
+          "ok": true,
+          "summary": "39 × park/viewpoint within 8 mi ⚠ The curated places could not be read (PGlite failed to initialize properly), so this search covers OpenStreetMap only."
+        },
+        {
+          "tool": "get_weather",
+          "input": {
+            "lat": 37.7749,
+            "lng": -122.4194,
+            "start": "2027-01-02T07:00",
+            "end": "2027-01-02T12:00"
+          },
+          "ok": true,
+          "summary": "2027-01-02T07:00 — 9.9–13.2°C, windy"
+        },
+        {
+          "tool": "search_near_place",
+          "input": {
+            "anchor_name": "Inspiration Point",
+            "anchor_lat": 37.7922232,
+            "anchor_lng": -122.4582622,
+            "radius_miles": 1,
+            "kinds": [
+              "cafe"
+            ]
+          },
+          "ok": true,
+          "summary": "10 × cafe within 1 mi of Inspiration Point ⚠ The curated places could not be read (PGlite failed to initialize properly), so this search covers OpenStreetMap only."
+        },
+        {
+          "tool": "search_near_place",
+          "input": {
+            "anchor_name": "Strawberry Hill",
+            "anchor_lat": 37.7686676,
+            "anchor_lng": -122.4755124,
+            "radius_miles": 1,
+            "kinds": [
+              "cafe"
+            ]
+          },
+          "ok": true,
+          "summary": "10 × cafe within 1 mi of Strawberry Hill ⚠ The curated places could not be read (PGlite failed to initialize properly), so this search covers OpenStreetMap only."
+        },
+        {
+          "tool": "search_near_place",
+          "input": {
+            "anchor_name": "Lands End Point",
+            "anchor_lat": 37.7877384,
+            "anchor_lng": -122.5056631,
+            "radius_miles": 1,
+            "kinds": [
+              "cafe"
+            ]
+          },
+          "ok": true,
+          "summary": "10 × cafe within 1 mi of Lands End Point ⚠ The curated places could not be read (PGlite failed to initialize properly), so this search covers OpenStreetMap only."
+        }
+      ]
+    },
+    "Somewhere quiet to read for two hours this afternoon, walking distance.": {
+      "answer": "It's late now, so I planned for tomorrow, Wednesday Dec 30, near your spot in San Francisco. Go to the Main Library, about 0.35 miles away, listed as open 9:00–20:00 on Wednesdays. Stay indoors: the afternoon forecast is 10–12°C, breezy, with a 60% chance of rain. If you meant somewhere else or another day, tell me.",
+      "picks": [
+        {
+          "name": "San Francisco Public Library - Main Library",
+          "lat": 37.7791272,
+          "lng": -122.4157709,
+          "kind": "library",
+          "distance_miles": 0.35,
+          "opening_hours": "Su 12:00-18:00; Mo 09:00-18:00; Tu-Th 09:00-20:00; Fr 12:00-18:00; Sa 10:00-18:00; PH off",
+          "website": "https://sfpl.org/locations/main-library",
+          "phone": "+1 415-557-4400",
+          "why": "The closest public library, indoors, with listed hours that cover your whole afternoon."
+        },
+        {
+          "name": "Prelinger Library",
+          "lat": 37.7752393,
+          "lng": -122.4095031,
+          "kind": "library",
+          "distance_miles": 0.54,
+          "opening_hours": "Tu 11:00-17:00; We 12:30-19:00; Su 13:30-16:00",
+          "website": "https://prelingerlibrary.org/",
+          "why": "A library listed as open Wednesday afternoon; check the site first for holiday closures and visitor rules."
+        },
+        {
+          "name": "Eureka Valley / Harvey Milk Memorial Branch Library",
+          "lat": 37.7640473,
+          "lng": -122.4319056,
+          "kind": "library",
+          "distance_miles": 1.01,
+          "opening_hours": "Mo,Sa 10:00-18:00; Tu-Th 10:00-20:00; Fr 13:00-18:00; Su 13:00-17:00",
+          "website": "https://sfpl.org/locations/eureka-valley",
+          "phone": "+1 415 3555616",
+          "why": "A branch library open all Wednesday afternoon, if you don't mind a longer walk."
+        },
+        {
+          "name": "Western Addition Branch Library",
+          "lat": 37.7841234,
+          "lng": -122.4375667,
+          "kind": "library",
+          "distance_miles": 1.18,
+          "website": "https://sfpl.org/locations/western-addition",
+          "phone": "+1 415 3555727",
+          "why": "Another public branch, the farthest option; its hours aren't listed in the data, so check before going."
+        }
+      ],
+      "unverified": [
+        "Quietness: no reviews were available, so I'm assuming libraries will be quiet because they are libraries.",
+        "Holiday week: the listed hours may not reflect New Year closures, so check the website.",
+        "Distances appear to be straight-line, so the actual walk may be longer.",
+        "'This afternoon' was taken to mean Wednesday Dec 30, since it is already late Tuesday night."
+      ],
+      "excluded": [
+        "Parks and gardens: 60% chance of rain and breezy.",
+        "Cafés: I couldn't check noise levels, and many with listed hours close by mid-afternoon."
+      ],
+      "steps": [
+        {
+          "tool": "search_places",
+          "input": {
+            "lat": 37.7749,
+            "lng": -122.4194,
+            "radius_miles": 1,
+            "kinds": [
+              "library",
+              "cafe",
+              "park",
+              "garden"
+            ],
+            "limit": 60
+          },
+          "ok": true,
+          "summary": "60 × library/cafe/park/garden within 1 mi ⚠ The curated places could not be read (PGlite failed to initialize properly), so this search covers OpenStreetMap only."
+        },
+        {
+          "tool": "get_weather",
+          "input": {
+            "lat": 37.7749,
+            "lng": -122.4194,
+            "start": "2026-12-30T12:00",
+            "end": "2026-12-30T17:00"
+          },
+          "ok": true,
+          "summary": "2026-12-30T12:00 — 10–11.6°C, breezy, 60% chance of rain"
+        },
+        {
+          "tool": "search_places",
+          "input": {
+            "lat": 37.7749,
+            "lng": -122.4194,
+            "radius_miles": 1.2,
+            "kinds": [
+              "library"
+            ]
+          },
+          "ok": true,
+          "summary": "8 × library within 1.2 mi ⚠ The curated places could not be read (PGlite failed to initialize properly), so this search covers OpenStreetMap only."
+        },
+        {
+          "tool": "read_reviews",
+          "input": {
+            "name": "San Francisco Public Library - Main Library",
+            "lat": 37.7791272,
+            "lng": -122.4157709
+          },
+          "ok": true,
+          "summary": "San Francisco Public Library - Main Library — no review source configured"
+        },
+        {
+          "tool": "read_reviews",
+          "input": {
+            "name": "Prelinger Library",
+            "lat": 37.7752393,
+            "lng": -122.4095031
+          },
+          "ok": true,
+          "summary": "Prelinger Library — no review source configured"
+        }
+      ]
+    },
+    "Best spot to watch the sunset tonight if the sky cooperates.": {
+      "answer": "Tonight's sunset is gone, and tomorrow (Wed Dec 30) looks like a washout in San Francisco, with 100% low cloud and a 52% chance of rain. Try Thursday, Dec 31 instead: low cloud drops to 14% and it's calm, though heavy high cloud (92%) and a 46% chance of rain make it a gamble. My pick is Lands End Point for an open western outlook; sunset is around 5pm, so aim to arrive by 4:30.",
+      "picks": [
+        {
+          "name": "Lands End Point",
+          "lat": 37.7877384,
+          "lng": -122.5056631,
+          "kind": "viewpoint",
+          "distance_miles": 4.79,
+          "why": "On the city's western edge, so likely an open ocean horizon."
+        },
+        {
+          "name": "The Parapet",
+          "lat": 37.7778534,
+          "lng": -122.5121831,
+          "kind": "viewpoint",
+          "distance_miles": 5.07,
+          "why": "The westernmost San Francisco viewpoint in my shortlist, likely facing straight out to sea."
+        },
+        {
+          "name": "Eagle's Point Overlook",
+          "lat": 37.7867323,
+          "lng": -122.494814,
+          "kind": "viewpoint",
+          "distance_miles": 4.2,
+          "why": "Coastal overlook on the northwest side, likely with water and Golden Gate views."
+        },
+        {
+          "name": "Hawk Hill",
+          "lat": 37.8285523,
+          "lng": -122.498775,
+          "kind": "viewpoint",
+          "distance_miles": 5.7,
+          "why": "High point across the Golden Gate, likely taking in both bridge and ocean."
+        },
+        {
+          "name": "Christmas Tree Point",
+          "lat": 37.7549299,
+          "lng": -122.4466425,
+          "kind": "viewpoint",
+          "distance_miles": 2.03,
+          "why": "A closer, central hilltop option for city views at dusk, though its outlook may favour the east."
+        },
+        {
+          "name": "Pacific Overlook",
+          "lat": 37.8008203,
+          "lng": -122.4779624,
+          "kind": "viewpoint",
+          "distance_miles": 3.67,
+          "why": "West-side overlook whose name suggests ocean views."
+        },
+        {
+          "name": "Immigrant Point Overlook",
+          "lat": 37.7961682,
+          "lng": -122.477875,
+          "kind": "viewpoint",
+          "distance_miles": 3.51,
+          "website": "https://presidio.gov/explore/attractions/immigrant-point-overlook",
+          "why": "Presidio overlook on the western shore, a bit closer than Lands End."
+        },
+        {
+          "name": "Top of the Mark",
+          "lat": 37.7916237,
+          "lng": -122.4104078,
+          "kind": "bar",
+          "distance_miles": 1.26,
+          "opening_hours": "We-Sa 17:00-21:30 open \"appetizers available\" || We-Sa 16:30-23:30 open; Su,Mo-Tu off",
+          "website": "https://www.ihg.com/intercontinental/hotels/us/en/san-francisco/sfoha/hoteldetail/top-of-the-mark",
+          "why": "An indoor option if it rains, but check New Year's Eve arrangements and opening time first."
+        },
+        {
+          "name": "The View Lounge",
+          "lat": 37.7854136,
+          "lng": -122.4043265,
+          "kind": "bar",
+          "distance_miles": 1.1,
+          "opening_hours": "Mo-Su 16:00-24:00",
+          "website": "https://www.sfmarquis.com/theview",
+          "phone": "+1 415-896-1600",
+          "why": "Another indoor viewpoint bar, listed as open before sunset."
+        }
+      ],
+      "unverified": [
+        "Which way each spot faces and how clear its horizon is: this is my judgement from location and name, not from the search data.",
+        "The roughly 5pm sunset time is an estimate; the forecast tool doesn't give it.",
+        "Reviews were unavailable for the places I tried (Christmas Tree Point, Immigrant Point), so crowds and atmosphere are unchecked.",
+        "Parking, access and after-dark closures, especially for Hawk Hill and the coastal spots.",
+        "Both bars may run special New Year's Eve hours, tickets or cover charges on Dec 31.",
+        "The forecast is a single city-centre reading; fog at the coast could differ."
+      ],
+      "excluded": [
+        "Wednesday Dec 30: 100% low cloud and 52% chance of rain.",
+        "Friday Jan 1: 76% chance of rain, windy, full mid and high cloud."
+      ],
+      "steps": [
+        {
+          "tool": "get_weather",
+          "input": {
+            "lat": 37.7749,
+            "lng": -122.4194,
+            "start": "2026-12-30T16:00",
+            "end": "2026-12-30T18:00"
+          },
+          "ok": true,
+          "summary": "2026-12-30T16:00 — 9.4–10.1°C, breezy, 52% chance of rain"
+        },
+        {
+          "tool": "search_places",
+          "input": {
+            "lat": 37.7749,
+            "lng": -122.4194,
+            "radius_miles": 6,
+            "kinds": [
+              "viewpoint",
+              "beach"
+            ],
+            "limit": 60
+          },
+          "ok": true,
+          "summary": "29 × viewpoint/beach within 6 mi ⚠ The curated places could not be read (PGlite failed to initialize properly), so this search covers OpenStreetMap only."
+        },
+        {
+          "tool": "get_weather",
+          "input": {
+            "lat": 37.7749,
+            "lng": -122.4194,
+            "start": "2026-12-31T16:00",
+            "end": "2026-12-31T18:00"
+          },
+          "ok": true,
+          "summary": "2026-12-31T16:00 — 11.7–12.3°C, calm, 46% chance of rain"
+        },
+        {
+          "tool": "get_weather",
+          "input": {
+            "lat": 37.7749,
+            "lng": -122.4194,
+            "start": "2027-01-01T16:00",
+            "end": "2027-01-01T18:00"
+          },
+          "ok": true,
+          "summary": "2027-01-01T16:00 — 10.3–10.8°C, windy, 76% chance of rain"
+        },
+        {
+          "tool": "read_reviews",
+          "input": {
+            "name": "Christmas Tree Point",
+            "lat": 37.7549299,
+            "lng": -122.4466425
+          },
+          "ok": true,
+          "summary": "Christmas Tree Point — no review source configured"
+        },
+        {
+          "tool": "read_reviews",
+          "input": {
+            "name": "Immigrant Point Overlook",
+            "lat": 37.7961682,
+            "lng": -122.477875
+          },
+          "ok": true,
+          "summary": "Immigrant Point Overlook — no review source configured"
+        }
+      ]
+    }
+  }
+}

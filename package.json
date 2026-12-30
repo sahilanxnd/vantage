@@ -6,13 +6,16 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "seed": "tsx scripts/seed.ts",
-    "setup": "tsx scripts/seed.ts",
-    "check": "tsx scripts/rank-check.ts"
+    "seed": "tsx --env-file=.env scripts/seed.ts",
+    "setup": "tsx --env-file=.env scripts/seed.ts",
+    "check": "tsx scripts/rank-check.ts",
+    "eval": "tsx --env-file=.env scripts/eval.ts",
+    "capture-demos": "tsx --env-file=.env scripts/capture-demos.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.121.0",
     "@electric-sql/pglite": "^0.5.8",
+    "@neondatabase/serverless": "^0.10.4",
     "bcryptjs": "^2.4.3",
     "drizzle-orm": "^0.38.0",
     "jose": "^5.9.6",

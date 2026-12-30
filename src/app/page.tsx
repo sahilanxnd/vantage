@@ -1,6 +1,13 @@
 import Link from "next/link";
+import { currentUser } from "@/lib/session";
 
-export default function LandingPage() {
+export const dynamic = "force-dynamic";
+
+export default async function LandingPage() {
+  // The nav already knew who you were; this page did not, so a signed-in
+  // visitor was still being told to create an account.
+  const user = await currentUser();
+
   return (
     <div style={{ position: "relative", overflow: "hidden" }}>
       <div style={{
@@ -16,7 +23,11 @@ export default function LandingPage() {
         <div style={{ flex: "1 1 520px", display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
             <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--amber)" }} />
-            <span className="label">Reading the sky where you are, right now</span>
+            <span className="label">
+              {user
+                ? `Welcome back${user.name ? `, ${user.name.split(" ")[0]}` : ""}`
+                : "Reading the sky where you are, right now"}
+            </span>
           </div>
 
           <h1 className="serif" style={{
@@ -30,18 +41,34 @@ export default function LandingPage() {
           <p style={{
             fontSize: 18.5, lineHeight: 1.62, color: "#C9BCA8", maxWidth: 540, margin: 0,
           }}>
-            Tell Vantage what kind of evening you want. It checks the light, the cloud, the wind
-            and the hour where you are — then names three real places you can actually get to
-            before it&rsquo;s gone.
+            {user
+              ? "Ask for the kind of evening you want and it will name three real places you can reach before the light goes — then keep the conversation going from there."
+              : "Tell Vantage what kind of evening you want. It checks the light, the cloud, the wind and the hour where you are — then names three real places you can actually get to before it\u2019s gone."}
           </p>
 
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 4 }}>
-            <Link href="/map" className="btn btn-primary" style={{ fontSize: 16, padding: "17px 32px" }}>
-              Open the map
-            </Link>
-            <Link href="/signup" className="btn btn-ghost" style={{ fontSize: 16, padding: "16px 28px" }}>
-              Create an account
-            </Link>
+            {user ? (
+              <>
+                <Link href="/ask" className="btn btn-primary" style={{ fontSize: 16, padding: "17px 32px" }}>
+                  Ask for somewhere
+                </Link>
+                <Link href="/map" className="btn btn-ghost" style={{ fontSize: 16, padding: "16px 28px" }}>
+                  Open the map
+                </Link>
+                <Link href="/profile" className="btn btn-ghost" style={{ fontSize: 16, padding: "16px 28px" }}>
+                  Your saved places
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link href="/map" className="btn btn-primary" style={{ fontSize: 16, padding: "17px 32px" }}>
+                  Open the map
+                </Link>
+                <Link href="/signup" className="btn btn-ghost" style={{ fontSize: 16, padding: "16px 28px" }}>
+                  Create an account
+                </Link>
+              </>
+            )}
           </div>
 
           <div style={{ display: "flex", gap: 30, marginTop: 14, flexWrap: "wrap" }}>

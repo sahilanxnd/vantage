@@ -31,6 +31,12 @@ export type RankResult = {
   ranked: RankedPlace[]; // everything, best first
   hiddenCount: number;
   hiddenNote: string; // "4 more hidden — too windy for the exposed spots"
+  /**
+   * Preferences that nothing in the curated set can satisfy. Saying so is the
+   * point: a ranker that silently returns the same parks when someone asks for
+   * nightlife looks broken, and is indistinguishable from one that ignored them.
+   */
+  unmetNote: string;
   conditionLine: string; // the gate summary shown at the top of the page
 };
 
@@ -52,6 +58,8 @@ function inArc(min: number, max: number, az: number): boolean {
 }
 
 const has = (place: Place, tag: string) => place.tags.split(",").includes(tag);
+const nightlifeKind = (place: Place) =>
+  ["bar", "pub", "nightclub"].includes(place.kind) || has(place, "nightlife");
 const pref = (prefs: RankContext["prefs"], key: string, val: string) =>
   !!prefs?.[key]?.includes(val);
 
@@ -140,7 +148,25 @@ function scorePlace(place: Place, ctx: RankContext, hint: ReturnType<typeof cond
       score += 8;
       reasons.push("Quiet, the way you like it.");
     }
-    if (pref(p, "tone", "Lively") && (has(place, "group") || has(place, "date"))) score += 6;
+    if (pref(p, "tone", "Lively")) {
+      if (nightlifeKind(place)) { score += 10; reasons.push("Lively, the way you asked."); }
+      else if (has(place, "group") || has(place, "date")) score += 6;
+      else if (has(place, "quiet")) score -= 6;
+    }
+
+    // Who you're going with changes what "good" means.
+    if (pref(p, "company", "Friends") && has(place, "group")) score += 5;
+    if (pref(p, "company", "Partner") && has(place, "date")) score += 5;
+    if (pref(p, "company", "Just me") && has(place, "quiet")) score += 4;
+
+    // Out late: unlit places stop being a good idea after dark.
+    if (pref(p, "when", "Late") || pref(p, "when", "Evenings")) {
+      if (place.lit) score += 4;
+      else if (hint.phase === "dark") {
+        score -= 6;
+        penalties.push("no lighting after dark");
+      }
+    }
 
     if (pref(p, "budget", "Free only") && place.costTier !== "free") score -= 40;
     if (pref(p, "budget", "Cheap") && (place.costTier === "free" || place.costTier === "cheap")) score += 4;
@@ -151,6 +177,14 @@ function scorePlace(place: Place, ctx: RankContext, hint: ReturnType<typeof cond
       Water: (pl) => pl.kind === "beach" || pl.kind === "waterfront",
       Photography: (pl) => pl.kind === "viewpoint" || has(pl, "sunset"),
       Beaches: (pl) => pl.kind === "beach",
+      Nightlife: nightlifeKind,
+      "Live music": (pl) => nightlifeKind(pl) || has(pl, "music"),
+      Food: (pl) => pl.kind === "restaurant" || has(pl, "food"),
+      Coffee: (pl) => pl.kind === "cafe" || has(pl, "coffee"),
+      Art: (pl) => pl.kind === "museum" || has(pl, "art"),
+      History: (pl) => pl.kind === "museum" || has(pl, "history"),
+      Markets: (pl) => has(pl, "market"),
+      Sport: (pl) => has(pl, "sport"),
     };
     for (const val of p.interests ?? []) {
       if (interestMap[val]?.(place)) score += 7;
@@ -160,6 +194,10 @@ function scorePlace(place: Place, ctx: RankContext, hint: ReturnType<typeof cond
       score -= 8;
       penalties.push("tends to draw a crowd");
     }
+    if (pref(p, "avoid", "Loud bars") && nightlifeKind(place)) {
+      score -= 30;
+      penalties.push("the kind of loud bar you said to skip");
+    }
     if (pref(p, "avoid", "Long hikes") && place.kind === "viewpoint" && place.elevation >= 200) {
       score -= 6;
       penalties.push("a real climb to reach");
@@ -167,6 +205,47 @@ function scorePlace(place: Place, ctx: RankContext, hint: ReturnType<typeof cond
   }
 
   return { place, score, reasons, penalties };
+}
+
+/**
+ * Which of the user's stated preferences nothing here can satisfy.
+ *
+ * The curated set is a hand-picked list of outdoor places in one city. Ask it
+ * for nightlife and the honest answer is "there is none in here", not a
+ * quietly re-sorted list of the same parks. Reordering a list that cannot
+ * contain the answer looks identical to ignoring the question.
+ */
+function unmet(places: Place[], ctx: RankContext): string {
+  const p = ctx.prefs;
+  if (!p) return "";
+
+  const tests: Record<string, (pl: Place) => boolean> = {
+    Nightlife: nightlifeKind,
+    "Live music": (pl) => nightlifeKind(pl) || has(pl, "music"),
+    Food: (pl) => pl.kind === "restaurant" || has(pl, "food"),
+    Coffee: (pl) => pl.kind === "cafe" || has(pl, "coffee"),
+    Art: (pl) => pl.kind === "museum" || has(pl, "art"),
+    History: (pl) => pl.kind === "museum" || has(pl, "history"),
+    Markets: (pl) => has(pl, "market"),
+    Sport: (pl) => has(pl, "sport"),
+  };
+
+  const missing = (p.interests ?? []).filter(
+    (want) => tests[want] && !places.some((pl) => tests[want](pl))
+  );
+
+  if (pref(p, "setting", "Indoors") && !places.some((pl) => pl.indoor)) missing.push("Indoors");
+  if (pref(p, "tone", "Lively") && !places.some(nightlifeKind) && !places.some((pl) => has(pl, "group"))) {
+    missing.push("Lively");
+  }
+
+  if (!missing.length) return "";
+  const list =
+    missing.length === 1
+      ? missing[0]
+      : missing.slice(0, -1).join(", ") + " or " + missing[missing.length - 1];
+
+  return `Nothing in tonight's list is ${list.toLowerCase()} — these are hand-picked outdoor places in one city, and that is the whole set. Ask on the Ask page instead and it will search real venues wherever you are.`;
 }
 
 /* ------------------------------------------------------------- conditions */
@@ -248,5 +327,12 @@ export function rankPlaces(places: Place[], ctx: RankContext): RankResult {
       ? `${hidden.length} more hidden — ${top[0]}${top[1] > 1 ? ` at ${top[1]} of them` : ""}.`
       : `${hidden.length} more further down the list.`;
 
-  return { picks, ranked, hiddenCount: hidden.length, hiddenNote, conditionLine: conditionLine(ctx, hint) };
+  return {
+    picks,
+    ranked,
+    hiddenCount: hidden.length,
+    hiddenNote,
+    unmetNote: unmet(places, ctx),
+    conditionLine: conditionLine(ctx, hint),
+  };
 }

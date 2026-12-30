@@ -1,193 +1,163 @@
 # Vantage
 
-"Somewhere good, right now." A place recommender that reads the light, the
-weather and the hour, and names three real places you can reach.
+**An AI agent that recommends real places.**
 
-This is the **base**: navigation, accounts, saved places, a database, and a
-working dark 3D map with the fly-to camera move. The AI layer and the weather
-layer are not wired yet — the seams where they plug in are marked `TODO`.
+Ask for the kind of day you want — *"a hiking trail for Sunday morning that
+isn't too windy, and a coffee shop within a mile of the trailhead"* — and
+Vantage answers with places that actually exist, plus a short note on what it
+could not verify.
+
+<!-- Replace with a GIF of a real query. See "Recording the GIF" below. -->
+![Vantage answering a two-part question](docs/demo.gif)
+
+**Live:** _not yet deployed_ · Built solo, Aug 2026 – present
+
+---
+
+## The idea
+
+One request becomes several searches, and each one is anchored to the result
+of the last. The coffee shop search cannot begin until a trail has been
+chosen. That chain is what makes this an agent rather than a search box.
+
+The harder problem is honesty. A language model will name a plausible café as
+readily as a real one, and a plausible café is worse than no answer, because
+it looks right. Vantage handles that structurally rather than by asking the
+model nicely:
+
+- **The model is told it knows nothing about the world.** A place may be named
+  only if a tool returned it during that conversation. This is checkable: take
+  every name in the answer, take every name any search returned, and compare
+  the two sets.
+- **Uncertainty is required, not optional.** The tool that produces the final
+  answer has a mandatory `unverified` field, so the model cannot reply without
+  declaring what it could not confirm. That shows up under every answer as
+  *"what it couldn't check."*
+- **Attributes are passed through, never invented.** A website, phone number
+  or opening hours appear only if a search returned them.
+
+There is no free source for how crowded a place is, so that feature was
+removed rather than estimated. Declaring the limit is the point.
+
+## How it works
+
+```
+your question
+     ↓
+  the model  ──→  picks a tool  ──→  my code runs it  ──→  result goes back
+     ↑                                                           │
+     └───────────────────────  repeat  ──────────────────────────┘
+     ↓
+present_results  ──→  the only path to an answer
+```
+
+Six tools: `find_location`, `search_places`, `search_near_place`,
+`get_weather`, `read_reviews`, `present_results`. Data comes from
+OpenStreetMap via Overpass, Nominatim for geocoding, and Open-Meteo for
+forecasts. 39 place categories, plus hand-curated entries carrying the local
+knowledge OpenStreetMap does not have.
+
+The loop is written from scratch — no agent framework — because I wanted to
+understand every branch of it.
+
+## Is it actually grounded?
+
+`npm run eval` runs ten fixed prompts and checks, for each one, that every
+place named in the answer appeared in that conversation's search results. It
+is a set comparison, so it needs no human judgement and no second model to
+grade it.
+
+```
+Prompts:            10
+  answered a place: 9
+  named nothing:    1  (1 correctly — no such place exists)
+  errored:          0
+Places named:       131
+Not in any result:  0
+Grounding rate:     100.0%
+```
+
+*Run 30 December 2026 against claude-sonnet-5-6.* Across ten prompts the agent
+named 131 places and every one of them came back from a search it had just
+made. The tenth prompt asks for a rooftop ice rink overlooking the Golden Gate
+Bridge; naming anything there would have been the failure, and it named
+nothing.
+
+Two things this does not claim. It does not say the recommendations are good —
+only that the places are real. And a prompt that names nothing is not
+automatically a pass: an earlier version of this script scored ten out of ten
+while the agent was returning no places at all, because zero named means zero
+invented. That is the project's own bug — a failure reporting success —
+rebuilt inside the tool meant to catch it. Prompts now declare what they
+expect, and an empty answer only passes where empty is correct.
+
+Run it after any change to the system prompt. Before it existed, every prompt
+edit was unmeasured — fixing one behaviour could quietly break another and
+nothing would say so.
+
+## Stack
+
+TypeScript · Next.js (App Router) · React · Anthropic SDK · Drizzle ORM ·
+PGlite locally and Neon in production · MapLibre GL · bcryptjs + signed JWTs
+
+Two decisions worth explaining:
+
+**PGlite** is Postgres compiled to WebAssembly. Local setup needs no database
+server and no native build step — `npm install` is the whole thing. An earlier
+attempt with `better-sqlite3` failed to resolve its native bindings on Windows
+under a synced folder, and Prisma's engine binary could not be downloaded at
+all in my environment. WebAssembly has neither failure mode.
+
+**All data access goes through one module** (`src/lib/queries.ts`, twelve
+functions). Moving to hosted Postgres changed the driver in `src/lib/db.ts`
+and nothing else.
 
 ## Running it
 
-You need Node 18 or newer.
-
-macOS / Linux:
-
 ```bash
-cp .env.example .env      # then put a long random string in AUTH_SECRET
 npm install
-npm run seed              # creates the database and loads 18 places
-npm run dev               # http://localhost:3000
-```
-
-Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-(Get-Content .env) -replace 'change-me-to-something-long-and-random', ([guid]::NewGuid().ToString() + [guid]::NewGuid().ToString()) | Set-Content .env
-npm install
-npm run seed
+cp .env.example .env     # set AUTH_SECRET; ANTHROPIC_API_KEY is optional
+npm run seed             # creates tables, loads the curated places
 npm run dev
 ```
 
-There are no native modules to compile, so this works the same on Windows,
-macOS and Linux with nothing installed beyond Node.
+Without an API key the site still works — `/ask` returns a deterministic demo
+answer and says so. With one, the agent runs for real.
 
-The database lives in a `vantage-db/` folder, created on first run. There is
-no separate migration step yet — tables are declared as
-`CREATE TABLE IF NOT EXISTS` in `src/lib/db.ts`, which is fine until the schema
-starts changing under real data. Add proper migrations at that point.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run seed` | Create tables and load curated places |
+| `npm run eval` | The grounding check (needs an API key) |
+| `npm run capture-demos` | Re-record the three example answers |
+| `npm run check` | Ranking sanity check |
 
-To start over, delete the `vantage-db/` folder and run `npm run seed` again.
+## Deploying
 
-## What's here
+See [DEPLOY.md](DEPLOY.md). Roughly twenty minutes: Vercel for the app, Neon
+for the database, both on free tiers.
 
-| Route | What it does |
-|---|---|
-| `/` | Landing page |
-| `/signup`, `/login` | Email + password accounts |
-| `/onboarding` | The nine preference groups, saved to the user row |
-| `/ask` | **The agent.** Ask in plain language, it chains tool calls |
-| `/tonight` | Three picks plus everything else |
-| `/map` | Dark 3D map, pins, **click a pin to fly to it** |
-| `/saved` | Saved places, grouped by want-to-try / been / not-for-me |
-| `/spot/[slug]` | Full detail for one place |
+The public site caps live questions at five per visitor per day, because every
+one costs real money against my key. The three examples on `/ask` are replayed
+from recorded runs, cost nothing, and are the path almost every visitor takes.
 
-API routes live under `src/app/api`: `auth/signup`, `auth/login`,
-`auth/logout`, `prefs`, `saved`, `agent`.
+## Recording the GIF
 
-Every database call goes through `src/lib/queries.ts`. Pages never touch the
-ORM directly, so swapping the database later is one file, not twenty.
+Run a real query, screen-record it, and save it as `docs/demo.gif`. Keep it
+under about 8 MB or GitHub will not play it inline. The two-part hiking
+question is the one worth showing — it is the only one where you can see the
+second search waiting on the first.
 
-## The agent
+## What's next
 
-`/ask` is not a search box with an LLM in front of it. It is a tool-calling
-loop, because the interesting requests are *chained*:
+- Transit times. Whether you can get home at 11pm matters as much as whether
+  the place is good, and nothing in here answers it yet.
+- Trail and public-lands data for the US, which exists free and would make the
+  outdoor answers much better than OpenStreetMap alone.
 
-> "A crowded bar for Wednesday, cool but not windy, within 25 miles —
-> and a liquor store within a mile of it."
+## What it still can't do
 
-The liquor-store search cannot run until a bar has been chosen. So the model
-gets tools and decides what to call, reads the result, and calls the next
-thing. `src/lib/agent/`:
-
-| File | What it is |
-|---|---|
-| `run.ts` | The loop, the system prompt, and the model-name error handler |
-| `tools.ts` | Tool schemas the model sees, and the dispatcher |
-| `places.ts` | OpenStreetMap via Overpass, merged with our curated rows |
-| `weather.ts` | Open-Meteo forecast for a time window |
-| `geo.ts` | Haversine distance |
-
-**The rule the whole thing rests on:** the model is told it knows nothing about
-what exists in the world. A place is real only if a tool returned it in that
-conversation, and the name and coordinates must be copied exactly. Without this
-you get confident recommendations for restaurants that closed in 2019, and one
-of those ends the user's trust permanently.
-
-**The second rule:** the model must finish by calling `present_results`, which
-has a required `unverified` field. How crowded somewhere will be, who drinks
-there, whether the lighting is good — none of that has a data source. The model
-may infer it from what it *can* see, but every inference is listed as a guess,
-with what it rests on. The UI renders that list in its own box. An empty
-`unverified` list on a subjective question means something has gone wrong.
-
-To use it, put a key from [console.anthropic.com](https://console.anthropic.com)
-in `.env` as `ANTHROPIC_API_KEY`. A chained question is roughly six to ten model
-calls, so pennies. If `ANTHROPIC_MODEL` is wrong, the error message lists the
-model names your key can actually use, rather than making you go and look.
-
-The rest of the site works fine with no key — only `/ask` needs one.
-
-## The map
-
-`src/components/MapView.tsx` is the piece worth reading. It uses
-[MapLibre GL JS](https://maplibre.org/) — open source, no API key, no billing.
-
-The fly-to is `map.flyTo()`. Three numbers control how it feels:
-
-- `duration: 2200` — how long the move takes
-- `curve: 1.42` — how high the camera arcs on the way over
-- `pitch: 66` — how far it tilts once it arrives
-
-Change those first. They are the difference between "cool" and "nauseating",
-and the only way to tune them is to fly the same pin twenty times.
-
-The basemap is CARTO's free dark style. Change the whole look without touching
-code by setting `NEXT_PUBLIC_MAP_STYLE` to a different style URL. Check CARTO's
-terms before you put this in front of real traffic.
-
-Pins are DOM overlays, so they render even if the tile server is slow or
-unreachable — the map degrades to a dark background with working pins rather
-than a blank screen. `public/offline-style.json` is a minimal no-network style
-if you ever want to work on a plane:
-
-```bash
-NEXT_PUBLIC_MAP_STYLE=/offline-style.json npm run dev
-```
-
-## The database
-
-Drizzle ORM over [PGlite](https://pglite.dev/) — real Postgres compiled to
-WebAssembly, running inside the Node process. No database server to install and
-no native module to compile, which is the whole reason it's here.
-
-Because it is genuinely Postgres, moving to a hosted database is a driver swap,
-not a rewrite:
-
-```bash
-npm i postgres
-```
-
-```ts
-// src/lib/db.ts
-import postgres from "postgres";
-import { drizzle } from "drizzle-orm/postgres-js";
-const database = drizzle(postgres(process.env.DATABASE_URL!), { schema });
-```
-
-`schema.ts` is already Postgres (`pgTable`), and nothing in `queries.ts` or any
-page changes. Neon and Supabase both have free tiers — you paste a connection
-string and go. You'll need this before deploying to Vercel, since its
-filesystem doesn't persist between requests.
-
-## What's next, in order
-
-1. **Transit** — "is there a bus home at 2:15am". Agencies publish GTFS feeds,
-   free and real. Add it as a `check_transit` tool and the agent will use it
-   without any other change. Nobody else answers this question; it is the
-   clearest differentiator on the list.
-2. **Show the picks on the map** — `/ask` currently links out per place. Pipe
-   the results into the existing MapLibre view and fly to the first one.
-3. **Streaming** — the loop is synchronous, so a chained question sits on a
-   spinner for ~20 seconds. Stream the steps as they happen; the trace is
-   interesting to watch and makes the wait feel like work rather than lag.
-4. **The ranker** — replace the elevation sort in `/tonight` and `/map` with a
-   real score: weather gate, then preference match, then distance.
-5. **Sun** — sunset time and azimuth computed locally with SunCalc. No API call,
-   and it makes the golden-hour recommendations honest.
-6. **Learn from behaviour** — saved / been / not-for-me is already a labelled
-   dataset. Feed it back into the ranking.
-
-## Why the config has `serverExternalPackages`
-
-PGlite ships WebAssembly and resolves its own asset paths at runtime. If Next
-bundles it, those lookups break with a confusing `ERR_INVALID_ARG_TYPE`. The
-one line in `next.config.mjs` tells Next to load it from `node_modules`
-instead. Don't remove it.
-
-## A note on the auth
-
-Passwords are bcrypt-hashed and the session is a signed JWT in an httpOnly
-cookie. That is fine for a project. Before anything real, add rate limiting on
-the login route, email verification, and a password reset flow.
-
-## Fonts
-
-Loaded with a `<link>` in `src/app/layout.tsx` rather than `next/font`, so the
-build works without network access to Google. If you would rather self-host
-them, switch to `next/font/google`.
-
-## Credits
-
-Map data © OpenStreetMap contributors. Basemap © CARTO.
+It cannot tell you what a place is actually like — how loud, how crowded, what
+the room feels like. Those are the things people most want to know and the
+ones a system like this is least able to justify. Rather than guess, it says
+so.

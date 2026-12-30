@@ -2,12 +2,12 @@ import Link from "next/link";
 import { currentUser } from "@/lib/session";
 import Logo from "./Logo";
 import LogoutButton from "./LogoutButton";
+import AskStatus from "./AskStatus";
 
 const LINKS = [
   { href: "/ask", label: "Ask" },
   { href: "/tonight", label: "Tonight" },
   { href: "/map", label: "Map" },
-  { href: "/saved", label: "Saved" },
 ];
 
 export default async function NavBar() {
@@ -36,15 +36,20 @@ export default async function NavBar() {
               {l.label}
             </Link>
           ))}
+          {user && (
+            <Link href="/profile" style={{ color: "var(--muted)" }}>Profile</Link>
+          )}
         </div>
 
         <div style={{ flexGrow: 1 }} />
 
+        <AskStatus />
+
         {user ? (
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <span style={{ fontSize: 13.5, color: "var(--dim)" }}>
+            <Link href="/profile" style={{ fontSize: 13.5, color: "var(--dim)" }}>
               {user.name ?? user.email}
-            </span>
+            </Link>
             <LogoutButton />
           </div>
         ) : (

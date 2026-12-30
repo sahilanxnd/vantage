@@ -10,7 +10,7 @@ could not verify.
 <!-- Replace with a GIF of a real query. See "Recording the GIF" below. -->
 ![Vantage answering a two-part question](docs/demo.gif)
 
-**Live:** _not yet deployed_ · Built solo, Aug 2026 – present
+**Live:** <https://vantage-places.vercel.app> · Built solo, Aug 2026 – present
 
 ---
 
@@ -134,8 +134,8 @@ answer and says so. With one, the agent runs for real.
 
 ## Deploying
 
-See [DEPLOY.md](DEPLOY.md). Roughly twenty minutes: Vercel for the app, Neon
-for the database, both on free tiers.
+Running at <https://vantage-places.vercel.app> — Vercel for the app, Neon for
+the database, both on free tiers. [DEPLOY.md](DEPLOY.md) has the steps.
 
 The public site caps live questions at five per visitor per day, because every
 one costs real money against my key. The three examples on `/ask` are replayed

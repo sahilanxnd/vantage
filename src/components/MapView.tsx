@@ -246,7 +246,7 @@ export default function MapView({
   }
 
   return (
-    <div style={{ position: "relative", width: "100%", height: "calc(100vh - 64px)" }}>
+    <div style={{ position: "relative", width: "100%", height: "calc(100dvh - var(--nav-h))" }}>
       <div ref={holder} style={{ position: "absolute", inset: 0 }} />
 
       {/* controls float flat above the 3D map — they never tilt */}

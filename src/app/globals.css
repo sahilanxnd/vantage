@@ -13,6 +13,10 @@
   --danger: #E4785F;
   --radius: 16px;
 
+  /* The nav is one row on a laptop and two on a phone. Every full-height
+     page subtracts this, so it has to live in one place. */
+  --nav-h: 64px;
+
   --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --font-body: 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
@@ -107,7 +111,7 @@ a { color: inherit; text-decoration: none; }
 /* 100vh on a phone includes the browser chrome, so a full-height layout gets
    its bottom cut off behind the URL bar. dvh tracks the visible area. The vh
    line stays first as the fallback for browsers that lack dvh. */
-.ws-shell { height: calc(100vh - 64px); height: calc(100dvh - 64px); }
+.ws-shell { height: calc(100vh - var(--nav-h)); height: calc(100dvh - var(--nav-h)); }
 
 @media (max-width: 640px) {
   .shell { padding: 0 18px; }
@@ -131,4 +135,49 @@ a { color: inherit; text-decoration: none; }
 /* iOS zooms the page in when a focused input is under 16px. */
 @media (max-width: 640px) {
   .input, input, textarea, select { font-size: 16px; }
+}
+
+/* ------------------------------------------------------- nav on a phone */
+
+/* Six items in one row needs about 700px. A 375px screen has 339px after the
+   shell padding, so "Get started" was pushed off the right edge entirely and
+   nobody on a phone could sign up.
+   
+   Below 640 the bar becomes two rows: identity and the sign-up buttons on
+   top, section links underneath. Nothing is hidden behind a menu — every
+   destination stays one tap away. */
+@media (max-width: 640px) {
+  :root { --nav-h: 102px; }
+
+  .nav-row {
+    flex-wrap: wrap;
+    height: auto !important;
+    min-height: var(--nav-h);
+    gap: 10px !important;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  /* order 3 moves the links below everything else, and a full-width basis
+     forces the wrap. The spacer above still pushes the buttons right. */
+  .nav-links {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: space-between;
+    gap: 0 !important;
+    font-size: 15px !important;
+  }
+
+  .nav-auth { gap: 8px !important; }
+  .nav-auth .chip { padding: 9px 15px; font-size: 14px; }
+  .nav-auth .btn-primary { padding: 9px 16px !important; font-size: 14px !important; }
+
+  /* An email address is long enough to push the sign-out button off on its
+     own. Trim it rather than let it break the row. */
+  .nav-who {
+    max-width: 38vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }

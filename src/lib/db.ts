@@ -1,5 +1,4 @@
-import { PGlite } from "@electric-sql/pglite";
-import { drizzle } from "drizzle-orm/pglite";
+import type { drizzle as drizzlePglite } from "drizzle-orm/pglite";
 import * as schema from "./schema";
 
 /**
@@ -68,7 +67,7 @@ export const DDL = `
   );
 `;
 
-type Db = ReturnType<typeof drizzle<typeof schema>>;
+type Db = ReturnType<typeof drizzlePglite<typeof schema>>;
 
 // Cached on globalThis so `next dev` hot reloads reuse one instance, and
 // created lazily so importing this file never starts a database — which
@@ -83,6 +82,13 @@ export function getDb(): Promise<Db> {
 }
 
 async function pgliteDb(): Promise<Db> {
+  // Loaded here rather than at the top of the file so production never pulls
+  // it in at all. PGlite ships a WebAssembly build that resolves its own
+  // asset paths at runtime; on a serverless host it is both unusable and
+  // unnecessary, and a module that only breaks at import time is a bad thing
+  // to carry into a deploy for no reason.
+  const { PGlite } = await import("@electric-sql/pglite");
+  const { drizzle } = await import("drizzle-orm/pglite");
   const client = new PGlite(DIR);
   await client.waitReady;
   await client.exec(DDL);
